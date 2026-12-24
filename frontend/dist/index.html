@@ -3,13 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>brave-setup</title>
+  <title>Brave Debloater</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="shell">
+  <div id="simple-view" class="simple-shell">
+    <header class="simple-header">
+      <div>
+        <h1 class="simple-title">Brave Debloater</h1>
+        <p id="simple-brave-status" class="simple-sub">Checking Brave installation...</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-refresh-status" class="btn" type="button">Refresh</button>
+        <button id="btn-mode-advanced" class="btn" type="button">Advanced</button>
+      </div>
+    </header>
+
+    <div id="brave-running-banner" class="alert-banner" hidden>
+      <span><strong>Brave is currently open.</strong> Close Brave completely before applying or undoing changes.</span>
+      <button id="btn-banner-recheck" class="btn" type="button">I closed Brave</button>
+    </div>
+
+    <main class="simple-main">
+      <section class="hero-card">
+        <div class="hero-top">
+          <div>
+            <span class="badge badge-pass">Recommended</span>
+            <h2>Clean &amp; Private Setup</h2>
+            <p class="hero-desc">One click to strip Brave's crypto, AI, and telemetry while keeping your tabs and logins safe.</p>
+          </div>
+        </div>
+
+        <ul class="feature-list">
+          <li>Turns off Rewards, Wallet, VPN, Leo AI, News, Talk, Speedreader &amp; telemetry</li>
+          <li>Keeps your open tabs &amp; logins safe (<em>Continue where you left off</em>, no crash-prone forget-on-close)</li>
+          <li>Sets DuckDuckGo search &amp; installs Proton Pass extension</li>
+          <li>Cleans New Tab Page &amp; toolbar, enables vertical right tabs &amp; aggressive Shields</li>
+        </ul>
+
+        <div class="hero-controls">
+          <label class="field-inline">
+            <span>Optional NextDNS ID</span>
+            <input id="simple-nextdns" type="text" placeholder="Leave blank to skip" />
+          </label>
+          <div class="hero-buttons">
+            <button id="btn-simple-apply" class="btn btn-primary btn-lg" type="button">Apply Recommended Setup</button>
+            <button id="btn-simple-undo" class="btn" type="button" hidden>Undo Changes</button>
+            <button id="btn-simple-reset" class="btn btn-danger" type="button">Remove All Policies</button>
+          </div>
+        </div>
+        <p id="simple-feedback" class="simple-feedback" role="status"></p>
+      </section>
+
+      <section class="other-presets">
+        <h3>Or pick another preset</h3>
+        <div id="simple-preset-grid" class="preset-mini-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="advanced-view" class="shell" hidden>
     <aside class="rail" aria-label="Categories">
-      <div class="brand">brave-setup</div>
+      <div class="brand">Brave Debloater</div>
       <nav id="nav-list"></nav>
     </aside>
 
@@ -21,6 +76,7 @@
         <button id="drawer-toggle" class="btn btn-subtle" type="button">
           Pending changes <span id="pending-badge" class="badge">0</span>
         </button>
+        <button id="btn-mode-simple" class="btn" type="button">Simple Mode</button>
       </header>
 
       <main id="content" class="content" tabindex="-1"></main>

@@ -23,20 +23,121 @@ const navIcons = {
 
 async function init() {
   if (!app) {
-    document.getElementById("content").innerHTML = "<p>Wails backend not attached.</p>";
+    document.getElementById("simple-brave-status").textContent = "Backend not attached.";
     return;
   }
   boot = await app.GetBootstrap();
   pendingChanges = (await app.GetPendingChanges()) || [];
+  renderSimple();
   renderNav();
   renderContent();
   renderDrawer();
 }
 
+function renderSimple() {
+  const statusEl = document.getElementById("simple-brave-status");
+  if (boot.channels && boot.channels.length > 0) {
+    statusEl.textContent = boot.channels.map((c) => `${c.name} (${c.version || "detected"})`).join(" • ");
+  } else {
+    statusEl.textContent = "Brave was not detected yet — install Brave first.";
+  }
+
+  document.getElementById("brave-running-banner").hidden = !boot.brave_running;
+  document.getElementById("btn-simple-undo").hidden = !boot.has_backup;
+
+  const grid = document.getElementById("simple-preset-grid");
+  const others = (boot.presets || []).filter((p) => p.name !== "My Setup");
+  grid.innerHTML = others.map((p) => `
+    <div class="preset-mini">
+      <strong>${esc(p.name)}</strong>
+      <p>${esc(p.description)}</p>
+      <div class="preset-mini-actions">
+        <button class="btn" type="button" data-simple-apply="${esc(p.name)}">Apply</button>
+        <button class="btn" type="button" data-simple-edit="${esc(p.name)}">Customize</button>
+      </div>
+    </div>
+  `).join("");
+
+  grid.querySelectorAll("[data-simple-apply]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await applyPresetOneClick(btn.dataset.simpleApply);
+    });
+  });
+  grid.querySelectorAll("[data-simple-edit]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      applyActionResult(await app.LoadPreset(btn.dataset.simpleEdit, false));
+      switchMode(true);
+    });
+  });
+}
+
+async function applyPresetOneClick(presetName) {
+  const fb = document.getElementById("simple-feedback");
+  const stCheck = await app.CheckStatus();
+  if (!stCheck.ok) {
+    boot.brave_running = true;
+    renderSimple();
+    fb.textContent = stCheck.message;
+    return;
+  }
+  fb.textContent = `Applying ${presetName}...`;
+  applyActionResult(await app.LoadPreset(presetName, false));
+  const nextId = document.getElementById("simple-nextdns").value.trim();
+  if (presetName === "My Setup" && nextId) {
+    await app.SetDNS("secure", `https://dns.nextdns.io/${nextId}`, nextId);
+  }
+  const res = await app.Apply();
+  applyActionResult(res);
+  fb.textContent = res.message || "";
+  if (res.verify) {
+    boot = await app.GetBootstrap();
+    renderSimple();
+    showVerifyModal(res.verify);
+  }
+}
+
+function switchMode(advanced) {
+  document.getElementById("simple-view").hidden = advanced;
+  document.getElementById("advanced-view").hidden = !advanced;
+}
+
+document.getElementById("btn-mode-advanced").addEventListener("click", () => switchMode(true));
+document.getElementById("btn-mode-simple").addEventListener("click", () => switchMode(false));
+
+document.getElementById("btn-refresh-status").addEventListener("click", async () => {
+  boot = await app.GetBootstrap();
+  renderSimple();
+});
+document.getElementById("btn-banner-recheck").addEventListener("click", async () => {
+  boot = await app.GetBootstrap();
+  renderSimple();
+});
+
+document.getElementById("btn-simple-apply").addEventListener("click", () => applyPresetOneClick("My Setup"));
+
+document.getElementById("btn-simple-undo").addEventListener("click", async () => {
+  const fb = document.getElementById("simple-feedback");
+  fb.textContent = "Restoring backup...";
+  const res = await app.UndoBackup();
+  fb.textContent = res.message;
+  boot = await app.GetBootstrap();
+  renderSimple();
+});
+
+document.getElementById("btn-simple-reset").addEventListener("click", async () => {
+  if (!confirm("Remove all Brave policies set by this tool?")) return;
+  const fb = document.getElementById("simple-feedback");
+  await app.ResetStaged();
+  const res = await app.Apply();
+  fb.textContent = res.message;
+  boot = await app.GetBootstrap();
+  renderSimple();
+});
+
 function renderNav() {
   const nav = document.getElementById("nav-list");
   const items = [
-    { id: "home", label: "Home" },
+    { id: "home", label: "Overview" },
     { id: "mysetup", label: "My Setup" },
     ...boot.catalog.categories.map((c) => ({ id: c.id, label: c.name })),
     { id: "dns", label: "DNS Over HTTPS" },
@@ -61,26 +162,11 @@ function renderNav() {
 
 function renderContent() {
   const el = document.getElementById("content");
-  if (searchQuery.trim()) {
-    renderSearch(el, searchQuery.trim());
-    return;
-  }
-  if (activeNav === "home") {
-    renderHome(el);
-    return;
-  }
-  if (activeNav === "mysetup") {
-    renderCategory(el, null, "My Setup");
-    return;
-  }
-  if (activeNav === "dns") {
-    renderDNS(el);
-    return;
-  }
-  if (activeNav === "all") {
-    renderAll(el);
-    return;
-  }
+  if (searchQuery.trim()) { renderSearch(el, searchQuery.trim()); return; }
+  if (activeNav === "home") { renderHome(el); return; }
+  if (activeNav === "mysetup") { renderCategory(el, null, "My Setup"); return; }
+  if (activeNav === "dns") { renderDNS(el); return; }
+  if (activeNav === "all") { renderAll(el); return; }
   const cat = boot.catalog.categories.find((c) => c.id === activeNav);
   renderCategory(el, activeNav, cat ? cat.name : activeNav);
 }
@@ -114,17 +200,14 @@ function renderHome(el) {
     <div class="grid-cards">${presetCards}</div>
   `;
   el.querySelectorAll("[data-preset]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const res = await app.LoadPreset(btn.dataset.preset, false);
-      applyActionResult(res);
-    });
+    btn.addEventListener("click", async () => applyActionResult(await app.LoadPreset(btn.dataset.preset, false)));
   });
 }
 
 function renderCategory(el, catID, title) {
   let html = `<h2>${esc(title)}</h2>`;
   if (catID === null) {
-    html += `<p style="color:var(--muted)">Opinionated daily-driver setup: keeps tabs & logins, vertical right tabs, mouseover left sidebar, aggressive Shields, DuckDuckGo, Proton Pass, Speedreader off.</p>
+    html += `<p style="color:var(--muted)">Keeps tabs &amp; logins, vertical right tabs, mouseover left sidebar, aggressive Shields, DuckDuckGo, Proton Pass, Speedreader off.</p>
       <p><button id="load-mysetup-btn" class="btn btn-primary" type="button">Load My Setup Preset</button></p>`;
   }
   const pols = boot.catalog.policies.filter((p) => (catID === null ? isMySetupKey(p.key) : p.category === catID));
@@ -164,27 +247,22 @@ function renderDNS(el) {
         <div class="row-title">DoH Template URL</div>
         <div class="row-desc">Custom DoH resolver endpoint (e.g. https://cloudflare-dns.com/dns-query).</div>
       </div>
-      <div class="row-control">
-        <input id="dns-tmpl" type="text" value="${esc(tmpl)}" placeholder="https://..." size="34" />
-      </div>
+      <div class="row-control"><input id="dns-tmpl" type="text" value="${esc(tmpl)}" placeholder="https://..." size="34" /></div>
     </div>
     <div class="row">
       <div class="row-main">
         <div class="row-title">Optional NextDNS Profile ID</div>
-        <div class="row-desc">Enter your own NextDNS ID to use https://dns.nextdns.io/&lt;ID&gt; in secure mode. Leave blank if unused.</div>
+        <div class="row-desc">Enter your own NextDNS ID to use https://dns.nextdns.io/&lt;ID&gt; in secure mode.</div>
       </div>
-      <div class="row-control">
-        <input id="dns-nextdns" type="text" value="${esc(nextid)}" placeholder="e.g. abc123" size="18" />
-      </div>
+      <div class="row-control"><input id="dns-nextdns" type="text" value="${esc(nextid)}" placeholder="e.g. abc123" size="18" /></div>
     </div>
   `;
   const syncDNS = async () => {
-    const res = await app.SetDNS(
+    applyActionResult(await app.SetDNS(
       document.getElementById("dns-mode").value,
       document.getElementById("dns-tmpl").value,
       document.getElementById("dns-nextdns").value.trim()
-    );
-    applyActionResult(res);
+    ));
   };
   document.getElementById("dns-mode").addEventListener("change", syncDNS);
   document.getElementById("dns-tmpl").addEventListener("change", syncDNS);
@@ -274,9 +352,7 @@ function buildPolicyRow(p) {
     btn.setAttribute("role", "switch");
     btn.setAttribute("aria-checked", active ? "true" : "false");
     btn.setAttribute("aria-label", p.title);
-    btn.addEventListener("click", async () => {
-      applyActionResult(await app.TogglePolicy(p.id));
-    });
+    btn.addEventListener("click", async () => applyActionResult(await app.TogglePolicy(p.id)));
     ctrl.appendChild(btn);
   }
   return div;
@@ -295,9 +371,7 @@ function buildPrefRow(pr) {
       <button type="button" class="toggle" role="switch" aria-checked="${active}" aria-label="${esc(pr.title)}"></button>
     </div>
   `;
-  div.querySelector(".toggle").addEventListener("click", async () => {
-    applyActionResult(await app.TogglePref(pr.id));
-  });
+  div.querySelector(".toggle").addEventListener("click", async () => applyActionResult(await app.TogglePref(pr.id)));
   return div;
 }
 
@@ -351,17 +425,26 @@ function renderDrawer() {
 
 function showVerifyModal(rep) {
   const mb = document.getElementById("modal-backdrop");
-  document.getElementById("modal-title").textContent = `Apply Complete — ${rep.pass} PASS, ${rep.fail} FAIL, ${rep.manual_count} MANUAL`;
-  const rows = [
+  const ok = rep.fail === 0;
+  document.getElementById("modal-title").textContent = ok
+    ? "All done! Open Brave to see your changes."
+    : `Applied with ${rep.fail} issue(s)`;
+
+  const details = [
     ...(rep.policies || []).map((p) => `<div><span class="badge badge-${p.status.toLowerCase()}">${p.status}</span> <strong>${esc(p.name)}</strong>: ${esc(p.detail)}</div>`),
     ...(rep.prefs || []).map((p) => `<div><span class="badge badge-${p.status.toLowerCase()}">${p.status}</span> <strong>${esc(p.id)}</strong>: ${esc(p.detail)}</div>`),
     ...(rep.manual || []).map((m) => `<div><span class="badge">MANUAL</span> <strong>${esc(m.title)}</strong>: ${esc(m.description)}</div>`),
   ].join("");
+
   document.getElementById("modal-body").innerHTML = `
-    <p><strong>Next:</strong> Restart Brave and open <code>brave://policy</code> to confirm active policies.</p>
-    <div style="display:flex;flex-direction:column;gap:6px">${rows}</div>
+    <p><strong>${rep.pass}</strong> settings verified, <strong>${rep.fail}</strong> failed, <strong>${rep.manual_count}</strong> optional manual checks.</p>
+    <p style="color:var(--muted)">Tip: You can open <code>brave://policy</code> inside Brave anytime to double-check active policies.</p>
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer;color:var(--accent)">Show full verification details</summary>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">${details}</div>
+    </details>
   `;
-  document.getElementById("modal-actions").innerHTML = `<button id="modal-ok" class="btn btn-primary" type="button">Close</button>`;
+  document.getElementById("modal-actions").innerHTML = `<button id="modal-ok" class="btn btn-primary" type="button">Done</button>`;
   mb.hidden = false;
   document.getElementById("modal-ok").onclick = () => { mb.hidden = true; };
 }
@@ -399,7 +482,7 @@ document.getElementById("btn-export").addEventListener("click", async () => appl
 document.getElementById("btn-import").addEventListener("click", async () => applyActionResult(await app.ImportConfig()));
 document.getElementById("btn-resync").addEventListener("click", async () => applyActionResult(await app.Resync()));
 document.getElementById("btn-reset").addEventListener("click", async () => {
-  if (confirm("Clear all staged settings? You will still need to click Apply to remove policies from the system.")) {
+  if (confirm("Clear all staged settings? Click Apply afterwards to remove policies from the system.")) {
     applyActionResult(await app.ResetStaged());
   }
 });

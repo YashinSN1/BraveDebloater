@@ -37,12 +37,14 @@ type App struct {
 }
 
 type BootstrapPayload struct {
-	Catalog    *catalog.Catalog    `json:"catalog"`
-	Presets    []catalog.Preset    `json:"presets"`
-	Channels   []brave.ChannelInfo `json:"channels"`
-	OnlyOrigin bool                `json:"only_origin"`
-	State      *state.State        `json:"state"`
-	OS         string              `json:"os"`
+	Catalog      *catalog.Catalog    `json:"catalog"`
+	Presets      []catalog.Preset    `json:"presets"`
+	Channels     []brave.ChannelInfo `json:"channels"`
+	OnlyOrigin   bool                `json:"only_origin"`
+	State        *state.State        `json:"state"`
+	OS           string              `json:"os"`
+	BraveRunning bool                `json:"brave_running"`
+	HasBackup    bool                `json:"has_backup"`
 }
 
 type ActionResult struct {
@@ -91,14 +93,62 @@ func (a *App) startup(ctx context.Context) {
 }
 
 func (a *App) GetBootstrap() BootstrapPayload {
-	return BootstrapPayload{
-		Catalog:    a.cat,
-		Presets:    a.cat.Presets,
-		Channels:   a.channels,
-		OnlyOrigin: a.onlyOrigin,
-		State:      a.st,
-		OS:         runtime.GOOS,
+	running, _ := brave.IsRunning()
+	bdir := a.backupDir
+	if bdir == "" {
+		bdir, _ = backup.DefaultDir()
 	}
+	return BootstrapPayload{
+		Catalog:      a.cat,
+		Presets:      a.cat.Presets,
+		Channels:     a.channels,
+		OnlyOrigin:   a.onlyOrigin,
+		State:        a.st,
+		OS:           runtime.GOOS,
+		BraveRunning: running,
+		HasBackup:    backup.Exists(bdir),
+	}
+}
+
+func (a *App) CheckStatus() ActionResult {
+	running, _ := brave.IsRunning()
+	a.channels = brave.DetectAll("")
+	bdir := a.backupDir
+	if bdir == "" {
+		bdir, _ = backup.DefaultDir()
+	}
+	msg := "Brave is closed and ready."
+	if running {
+		msg = "Brave is currently running. Please close Brave before applying."
+	}
+	return ActionResult{OK: !running, Message: msg, State: a.st}
+}
+
+func (a *App) UndoBackup() ActionResult {
+	running, _ := brave.IsRunning()
+	if running {
+		return ActionResult{OK: false, Message: "Please close Brave completely before undoing."}
+	}
+	bdir := a.backupDir
+	if bdir == "" {
+		bdir, _ = backup.DefaultDir()
+	}
+	if !backup.Exists(bdir) {
+		return ActionResult{OK: false, Message: "No backup found to restore."}
+	}
+	if !policy.IsElevated() {
+		if err := elevateFromGUI([]string{"undo", "--backup-dir", bdir}); err != nil {
+			return ActionResult{OK: false, Message: "Undo failed: " + err.Error()}
+		}
+		a.Resync()
+		return ActionResult{OK: true, Message: "Backup restored! Restart Brave.", State: a.st}
+	}
+	nf, nr, err := runner.Undo(bdir)
+	if err != nil {
+		return ActionResult{OK: false, Message: err.Error()}
+	}
+	a.Resync()
+	return ActionResult{OK: true, Message: fmt.Sprintf("Restored %d file(s) and %d registry entries.", nf, nr), State: a.st}
 }
 
 func (a *App) GetPendingChanges() []state.Change {
@@ -208,6 +258,9 @@ func (a *App) ImportConfig() ActionResult {
 }
 
 func (a *App) Apply() ActionResult {
+	if running, _ := brave.IsRunning(); running {
+		return ActionResult{OK: false, Message: "Brave is currently open. Please close Brave completely, then click Apply again.", State: a.st}
+	}
 	if err := a.st.ValidateDNS(); err != nil {
 		return ActionResult{OK: false, Message: err.Error(), State: a.st}
 	}

@@ -39,12 +39,20 @@ Download from **[GitHub Releases](https://github.com/YashinSN1/BraveDebloater/re
 
 ---
 
-## Quick Start
+## Quick Start (Desktop App — No Terminal Needed)
 
-Close Brave completely before running `apply`, `reset`, or `undo`.
+1. Close Brave completely.
+2. Download **[`brave-setup-gui-windows-amd64.exe`](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-gui-windows-amd64.exe)** (or check **[GitHub Releases](https://github.com/YashinSN1/BraveDebloater/releases/latest)**).
+3. Double-click it and click **Apply Recommended Setup** (accept the Windows admin prompt when asked).
+4. Reopen Brave.
+
+Need to revert? Open the app again and click **Undo Changes**.
+
+<details>
+<summary><strong>CLI &amp; Terminal UI (for Linux, macOS, or automation)</strong></summary>
 
 ```sh
-# Open the interactive TUI (or desktop GUI if using the -gui binary)
+# Open the interactive TUI
 brave-setup
 
 # Preview what "My Setup" would change without touching anything
@@ -60,6 +68,8 @@ brave-setup verify
 # Undo everything and restore your exact pre-tool backups
 brave-setup undo
 ```
+
+</details>
 
 ### Other useful commands
 

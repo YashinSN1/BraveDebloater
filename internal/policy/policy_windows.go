@@ -51,16 +51,44 @@ func ElevateWithArgs(args []string) error {
 	cwd, _ := os.Getwd()
 	cwdPtr, _ := syscall.UTF16PtrFromString(cwd)
 
-	ret, _, callErr := windows.NewLazySystemDLL("shell32.dll").NewProc("ShellExecuteW").Call(
-		0,
-		uintptr(unsafe.Pointer(verbPtr)),
-		uintptr(unsafe.Pointer(exePtr)),
-		uintptr(unsafe.Pointer(argPtr)),
-		uintptr(unsafe.Pointer(cwdPtr)),
-		1,
-	)
-	if ret <= 32 {
-		return fmt.Errorf("UAC elevation failed (code %d): %v", ret, callErr)
+	type shellExecuteInfo struct {
+		cbSize       uint32
+		fMask        uint32
+		hwnd         uintptr
+		lpVerb       *uint16
+		lpFile       *uint16
+		lpParameters *uint16
+		lpDirectory  *uint16
+		nShow        int32
+		hInstApp     uintptr
+		lpIDList     uintptr
+		lpClass      *uint16
+		hkeyClass    uintptr
+		dwHotKey     uint32
+		hIcon        uintptr
+		hProcess     windows.Handle
+	}
+	const seeMaskNoCloseProcess = 0x00000040
+	sei := shellExecuteInfo{
+		cbSize:       uint32(unsafe.Sizeof(shellExecuteInfo{})),
+		fMask:        seeMaskNoCloseProcess,
+		lpVerb:       verbPtr,
+		lpFile:       exePtr,
+		lpParameters: argPtr,
+		lpDirectory:  cwdPtr,
+		nShow:        1,
+	}
+	r1, _, callErr := windows.NewLazySystemDLL("shell32.dll").NewProc("ShellExecuteExW").Call(uintptr(unsafe.Pointer(&sei)))
+	if r1 == 0 {
+		return fmt.Errorf("UAC elevation cancelled or failed: %v", callErr)
+	}
+	if sei.hProcess != 0 {
+		defer windows.CloseHandle(sei.hProcess)
+		_, _ = windows.WaitForSingleObject(sei.hProcess, windows.INFINITE)
+		var exitCode uint32
+		if err := windows.GetExitCodeProcess(sei.hProcess, &exitCode); err == nil && exitCode != 0 {
+			return fmt.Errorf("elevated process exited with code %d (ensure Brave is closed)", exitCode)
+		}
 	}
 	return nil
 }
