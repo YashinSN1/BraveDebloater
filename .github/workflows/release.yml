@@ -11,11 +11,12 @@ permissions:
 jobs:
   build-cli-and-windows-gui:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.26"
+          go-version-file: go.mod
       - name: Build CLI+TUI (all 6) & Windows GUI (amd64/arm64)
         run: |
           mkdir -p artifacts
@@ -35,11 +36,12 @@ jobs:
 
   build-linux-gui:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.26"
+          go-version-file: go.mod
       - name: Install webkit2gtk
         run: |
           sudo apt-get update
