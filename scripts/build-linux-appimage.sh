@@ -53,9 +53,14 @@ if [ -d "$WEBKIT_DIR" ]; then
   cp -a "$WEBKIT_DIR/." "$APPDIR/usr/lib/webkit2gtk-4.1/"
 fi
 
+echo "Compiling WebKitGTK path shim..."
+gcc -shared -fPIC -O2 "$ROOT_DIR/scripts/webkit_shim.c" -o "$APPDIR/usr/lib/libwebkit_shim.so" -ldl
+
 cat > "$APPDIR/apprun-hooks/00-webkit-env.sh" <<'EOF'
-export WEBKIT_EXEC_PATH="$APPDIR/usr/lib/webkit2gtk-4.1"
+export LD_LIBRARY_PATH="$this_dir/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export WEBKIT_EXEC_PATH="$this_dir/usr/lib/webkit2gtk-4.1"
 export WEBKIT_DISABLE_DMABUF_RENDERER="${WEBKIT_DISABLE_DMABUF_RENDERER:-1}"
+export LD_PRELOAD="$this_dir/usr/lib/libwebkit_shim.so${LD_PRELOAD:+:$LD_PRELOAD}"
 EOF
 chmod +x "$APPDIR/apprun-hooks/00-webkit-env.sh"
 
