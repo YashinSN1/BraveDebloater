@@ -1,0 +1,21 @@
+{
+  "name": "Brave Origin",
+  "description": "Matches Brave Origin's debloated feature set on regular Brave.",
+  "Features": {
+    "BraveP3AEnabled": false,
+    "BraveStatsPingEnabled": false,
+    "BraveRewardsDisabled": true,
+    "BraveWalletDisabled": true,
+    "BraveVPNDisabled": true,
+    "BraveAIChatEnabled": false,
+    "BraveLocalAIEnabled": false,
+    "BraveNewsDisabled": true,
+    "BraveTalkDisabled": true,
+    "BravePlaylistEnabled": false,
+    "BraveWebDiscoveryEnabled": false,
+    "BraveSpeedreaderEnabled": false,
+    "BraveWaybackMachineEnabled": false,
+    "TorDisabled": true,
+    "EmailAliasesEnabled": false
+  }
+}

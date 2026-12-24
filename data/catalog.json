@@ -1,0 +1,2495 @@
+{
+  "schema_version": 2,
+  "slimbrave_neo_commit": "e8d16f6160c32a041fee372a5160728c6dfbaabe",
+  "brave_version_tested": "159.1.101.68",
+  "policy_paths": {
+    "windows_registry_key": "SOFTWARE\\Policies\\BraveSoftware\\Brave",
+    "linux_managed_file": "/etc/brave/policies/managed/brave-setup.json",
+    "macos_domain": "com.brave.Browser",
+    "macos_mobileconfig_name": "brave-setup.mobileconfig",
+    "macos_profile_identifier": "app.brave-setup.managed-policies",
+    "macos_profile_display_name": "Brave Setup - Brave Policy"
+  },
+  "retired_policies": {
+    "AlternateErrorPagesEnabled": 0,
+    "DNSInterceptionChecksEnabled": 0,
+    "EnableDoNotTrack": 1,
+    "FeedbackSurveysEnabled": 0,
+    "IPFSEnabled": 0,
+    "MediaRecommendationsEnabled": 0,
+    "PromotionsEnabled": 0,
+    "SafeBrowsingExtendedReportingEnabled": 0,
+    "SafeSitesFilterBehavior": 1,
+    "ShoppingListEnabled": 0,
+    "DefaultBraveRemember1PStorageSetting": 2
+  },
+  "rejected_keys": {
+    "DefaultBraveRemember1PStorageSetting": "Removed per Section 0A: causes session-restore tab group crashes on Brave 1.101/1.102 (brave-browser#62557) and drops tabs/logins."
+  },
+  "categories": [
+    {
+      "id": "telemetry",
+      "name": "Telemetry & Reporting"
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy & Security"
+    },
+    {
+      "id": "permissions",
+      "name": "Site Permissions"
+    },
+    {
+      "id": "access",
+      "name": "Access Controls"
+    },
+    {
+      "id": "features",
+      "name": "Brave Features"
+    },
+    {
+      "id": "shields",
+      "name": "Shields & Content Protection"
+    },
+    {
+      "id": "performance",
+      "name": "Performance & Bloat"
+    },
+    {
+      "id": "appearance",
+      "name": "Appearance"
+    }
+  ],
+  "policies": [
+    {
+      "id": "metricsreportingenabled",
+      "category": "telemetry",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Metrics Reporting",
+      "description": "Stops Brave from uploading crash reports: locks 'Automatically send diagnostic reports' off, hides the prompt after a crash and blocks Send now on brave://crashes. Beta and Nightly turn it on by default; on Release the welcome page pre-ticks it. P3A and the usage ping have their own rows.",
+      "key": "MetricsReportingEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "urlkeyedanonymizeddatacollectionenabled",
+      "category": "telemetry",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable URL Data Collection",
+      "description": "Locks 'Make searches and browsing better' (URL-keyed anonymized data collection) off. Brave already ships it off; its only switch, the hidden Privacy Guide at brave://settings/privacy/guide, goes away once any policy is set. This also overrides an opt-in made there earlier.",
+      "key": "UrlKeyedAnonymizedDataCollectionEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "accessibilityimagelabelsenabled",
+      "category": "telemetry",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Google Image Descriptions",
+      "description": "Brave already keeps Google's image descriptions off and no longer offers the opt-in. A profile that accepted it in an older version still sends unlabeled images to Google whenever a screen reader runs; this turns that off and locks it.",
+      "key": "AccessibilityImageLabelsEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "bravep3aenabled",
+      "category": "telemetry",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable P3A Analytics",
+      "description": "Disables P3A (Privacy-Preserving Product Analytics), Brave's anonymized product usage telemetry.",
+      "key": "BraveP3AEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "bravestatspingenabled",
+      "category": "telemetry",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Stats Ping",
+      "description": "Stops the daily usage ping that counts this install in Brave's active-user statistics, plus the search-engine usage counts it carries and the referral-code check. P3A Analytics sends its own copy of the search counts until it is disabled too.",
+      "key": "BraveStatsPingEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "chromevariations_1",
+      "category": "telemetry",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Limit Variations to Critical Fixes",
+      "description": "Restricts Brave's remote seed (Griffin) to critical studies, so what Brave enables only that way stays off: WebGL/WebGPU fingerprint masking, image metadata stripping (brave://flags restores both), a Google sign-in fix. Takes effect after a restart. Mutually exclusive with Disable Variations.",
+      "key": "ChromeVariations",
+      "value_type": "int",
+      "value": 1,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "variations",
+      "warning": "Breaks session cookies on macOS on quit/reopen; disables WebGL/WebGPU fingerprint masking and Google sign-in fix.",
+      "blocked_in_my_setup": true
+    },
+    {
+      "id": "chromevariations_2",
+      "category": "telemetry",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Variations / Griffin Experiments",
+      "description": "Refuses every Griffin study, critical ones too, so what Brave enables only through its remote seed stays off: WebGL/WebGPU fingerprint masking, image metadata stripping, a Google sign-in fix. The seed still downloads. Takes effect after a restart. Mutually exclusive with Limit Variations.",
+      "key": "ChromeVariations",
+      "value_type": "int",
+      "value": 2,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "variations",
+      "warning": "Breaks session cookies on macOS on quit/reopen; disables WebGL/WebGPU fingerprint masking and Google sign-in fix.",
+      "blocked_in_my_setup": true
+    },
+    {
+      "id": "spellcheckserviceenabled",
+      "category": "telemetry",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Enhanced Spell Check",
+      "description": "Locks off enhanced spell check, which sends what you type in web forms to Google. Brave already ships it off with no setting to turn it on; offline spell checking keeps working. Mutually exclusive with Disable Spellcheck, which turns spell checking off altogether and makes this row do nothing.",
+      "key": "SpellCheckServiceEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "spellcheck"
+    },
+    {
+      "id": "safebrowsingprotectionlevel_0",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Safe Browsing (security downgrade)",
+      "description": "Turns Safe Browsing fully off. Brave routes these lookups through its own servers, so Google never learns who made them; turning it off buys almost no privacy and costs you the phishing and malware warning pages. Excluded from every preset. Mutually exclusive with Lock Safe Browsing On.",
+      "key": "SafeBrowsingProtectionLevel",
+      "value_type": "int",
+      "value": 0,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "safebrowsing",
+      "warning": "Security downgrade: turns off phishing & malware protection.",
+      "blocked_in_my_setup": true
+    },
+    {
+      "id": "autofilladdressenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Autofill (Addresses)",
+      "description": "Stops Brave from saving and auto-filling addresses and other contact details in web forms. Chromium has deprecated this policy, so brave://policy lists it as Deprecated, but Brave still applies it; its replacement (AutofillSettings) does not work in Brave yet.",
+      "key": "AutofillAddressEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "autofillcreditcardenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Autofill (Credit Cards)",
+      "description": "Stops Brave from saving and auto-filling credit card numbers in web forms. Chromium has deprecated this policy, so brave://policy lists it as Deprecated, but Brave still applies it; its replacement (AutofillSettings) does not work in Brave yet.",
+      "key": "AutofillCreditCardEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "passwordmanagerenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Password Manager",
+      "description": "Stops the built-in password manager from offering to save or generate passwords. Passwords already saved still autofill. Recommended if you use a dedicated password manager.",
+      "key": "PasswordManagerEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "passwordleakdetectionenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Password Leak Detection",
+      "description": "Locks off the online check of your credentials against known breach lists, which runs after you sign in to a site and when you edit a saved login. Brave already ships it off; this keeps it off.",
+      "key": "PasswordLeakDetectionEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "browsersignin",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Browser Sign-in",
+      "description": "Brave has no Google browser sign-in; this locks 'Allow Google login for extensions' (brave://settings/extensions) off, as Brave already ships it. Extensions can still open Google's sign-in popup via chrome.identity. Brave Account is not affected. Takes effect after a restart.",
+      "key": "BrowserSignin",
+      "value_type": "int",
+      "value": 0,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "braveglobalprivacycontrolenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Enable Global Privacy Control",
+      "description": "Brave already sends the Global Privacy Control signal (asking sites not to sell or share your data) on every request and has no setting for it; this keeps it on if Adblock-Only mode (English UI only) is turned on. Works even where Shields are down.",
+      "key": "BraveGlobalPrivacyControlEnabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "bravedeampenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Enable De-AMP",
+      "description": "Keeps De-AMP on: Google AMP pages are skipped for the publisher's original page. Brave already does this by default; this locks the Settings toggle and stops Adblock-Only mode from turning it off.",
+      "key": "BraveDeAmpEnabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "bravedebouncingenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Enable Debouncing",
+      "description": "Keeps debouncing on: known tracking redirects are skipped and you go straight to the final URL. Brave already does this by default; this locks the Settings toggle and stops Adblock-Only mode from turning it off.",
+      "key": "BraveDebouncingEnabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "bravetrackingqueryparametersfilteringenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Strip Tracking URL Parameters",
+      "description": "Brave already strips known tracking parameters (fbclid, gclid, mc_eid, ...) from URLs and has no setting for it; this keeps stripping on if Adblock-Only mode (English UI only) is turned on. Needs Shields up.",
+      "key": "BraveTrackingQueryParametersFilteringEnabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "bravereducelanguageenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Reduce Language Fingerprinting",
+      "description": "Brave already does this by default; this locks its Settings toggle on. Sites get only your first language in the Accept-Language header and, on Windows, macOS and a few Linux distros, only a standard font list. Needs Shields up and fingerprinting protection on.",
+      "key": "BraveReduceLanguageEnabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "webrtciphandling",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable WebRTC IP Leak",
+      "description": "Restricts WebRTC to proxied connections so video/voice calls can't expose your real IP address behind a VPN or proxy.",
+      "key": "WebRtcIPHandling",
+      "value_type": "string",
+      "value": "disable_non_proxied_udp",
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "quicallowed",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable QUIC Protocol",
+      "description": "Disables QUIC (HTTP/3) for web requests so they use TCP (HTTP/2 or HTTP/1.1). Useful when a firewall or filter can't inspect QUIC; may slightly slow some Google sites. WebRTC calls and WebTransport still use UDP.",
+      "key": "QuicAllowed",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "networkpredictionoptions",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Network Prediction (Prefetch)",
+      "description": "Stops Brave from fetching pages ahead of your click when a site's speculation rules or prerender hints ask for it, and from pre-connecting to your search engine. Brave already defaults to this; the policy locks it against Sync and extensions.",
+      "key": "NetworkPredictionOptions",
+      "value_type": "int",
+      "value": 2,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "blockthirdpartycookies",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block Third Party Cookies",
+      "description": "Brave already blocks third-party cookies by default; this locks that, so the global 'Allow all cookies' choice in Shields settings, extensions, Sync and Adblock-Only mode can't turn it off. Per-site Shields exceptions still work, e.g. for an embedded login that breaks.",
+      "key": "BlockThirdPartyCookies",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "paymentmethodqueryenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block Payment Method Probing",
+      "description": "Stops sites from learning whether you have payment methods saved: canMakePayment() always answers yes and hasEnrolledInstrument() always answers no, so neither reveals anything.",
+      "key": "PaymentMethodQueryEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "remotedebuggingallowed",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block Remote Debugging",
+      "description": "Blocks the remote debugging port and pipe, the interface automation tools use to drive the browser and read your cookies and logged-in sessions. Disable Developer Tools does not cover this. Breaks Puppeteer, Playwright and the brave://inspect remote-debugging toggle. No restart needed.",
+      "key": "RemoteDebuggingAllowed",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "basicauthoverhttpenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Require HTTPS for Basic Auth",
+      "description": "Refuses HTTP Basic authentication over plain HTTP so your username and password are never sent in the clear. Breaks logins on legacy routers, printers and other appliances that only serve HTTP, and plain-HTTP proxies that use Basic authentication.",
+      "key": "BasicAuthOverHttpEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "localnetworkaccessblockedforurls",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block Local Network Access",
+      "description": "Stops public websites from reaching devices on your local network (router, NAS, printers, smart-home hubs) or apps on this computer, with no prompt or per-site exception; Brave otherwise asks. Pages opened from a local address still work. Breaks web apps that pair with local devices or helper apps.",
+      "key": "LocalNetworkAccessBlockedForUrls",
+      "value_type": "string_list",
+      "value": [
+        "*"
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "xsltenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable XSLT",
+      "description": "Keeps XSLT off: the legacy XML transform engine behind XSLTProcessor and xml-stylesheet pages, an attack surface Chromium is removing. Brave 1.100+ already ships it off, but sites can opt back in through a Chromium trial and emergency-alert pages still use it. Takes full effect after a restart.",
+      "key": "XSLTEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultjavascriptoptimizersetting",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable JavaScript Optimization (hardening)",
+      "description": "Turns off V8's optimizing compilers (TurboFan, Maglev) on websites; Brave says this makes it more resistant to attacks. Sites keep working, WebAssembly included, but script-heavy pages and web apps run slower, with no per-site exception. Applies to tabs opened after the change.",
+      "key": "DefaultJavaScriptOptimizerSetting",
+      "value_type": "int",
+      "value": 2,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "externalprotocoldialogshowalwaysopencheckbox",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Remove 'Always Allow' from App-Launch Prompts",
+      "description": "Removes the 'Always allow' checkbox from the prompt Brave shows before a site opens an external app, so every launch (mailto:, Zoom, Teams, Steam, ms-* links) needs a click. Apps you already set to always open from a site still open without asking.",
+      "key": "ExternalProtocolDialogShowAlwaysOpenCheckbox",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "siteperprocess",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Force Site Isolation for Every Site",
+      "description": "Keeps every site in its own process, as Brave already does on desktop, and stops brave://flags#site-isolation-trial-opt-out or --disable-site-isolation-trials from turning it off. Takes effect after a restart.",
+      "key": "SitePerProcess",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "originkeyedprocessesenabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Isolate Subdomains in Separate Processes",
+      "description": "Puts each origin (for example mail.example.com and docs.example.com) in its own process rather than one per site, for stronger protection against Spectre-style leaks between subdomains. Uses more processes and memory. Takes effect after a restart. A brave://flags setting overrides it.",
+      "key": "OriginKeyedProcessesEnabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultnotificationssetting",
+      "category": "permissions",
+      "kind": "policy",
+      "control": "select",
+      "title": "Web Notifications",
+      "description": "Sets the default for desktop notifications. Block stops every site from asking or showing them; Allow lets every site show them. Either overrides your per-site settings. Not managed keeps Brave's normal prompt (a managed Ask would let no notification through).",
+      "key": "DefaultNotificationsSetting",
+      "value_type": "int",
+      "options": [
+        {
+          "label": "Not managed",
+          "value": null
+        },
+        {
+          "label": "Allow",
+          "value": 1
+        },
+        {
+          "label": "Block",
+          "value": 2
+        }
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultgeolocationsetting",
+      "category": "permissions",
+      "kind": "policy",
+      "control": "select",
+      "title": "Location Access",
+      "description": "Sets the default for reading your physical location. Block removes the prompt entirely, so maps and delivery sites will need the location typed manually; Ask prompts every time a site asks and remembers no answer. Any choice overrides your per-site settings.",
+      "key": "DefaultGeolocationSetting",
+      "value_type": "int",
+      "options": [
+        {
+          "label": "Not managed",
+          "value": null
+        },
+        {
+          "label": "Allow",
+          "value": 1
+        },
+        {
+          "label": "Ask",
+          "value": 3
+        },
+        {
+          "label": "Block",
+          "value": 2
+        }
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultsensorssetting",
+      "category": "permissions",
+      "kind": "policy",
+      "control": "select",
+      "title": "Motion Sensors",
+      "description": "Motion and orientation sensors are a fingerprinting vector, and Brave already blocks them by default. Block locks that: neither the settings page nor a per-site exception, even one made earlier, can allow them. Ask and Allow loosen Brave's default.",
+      "key": "DefaultSensorsSetting",
+      "value_type": "int",
+      "options": [
+        {
+          "label": "Not managed",
+          "value": null
+        },
+        {
+          "label": "Allow",
+          "value": 1
+        },
+        {
+          "label": "Ask",
+          "value": 3
+        },
+        {
+          "label": "Block",
+          "value": 2
+        }
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultwebusbguardsetting",
+      "category": "permissions",
+      "kind": "policy",
+      "control": "select",
+      "title": "WebUSB Access",
+      "description": "Sets the default for sites talking to USB devices. Block removes the prompt and breaks web-based hardware wallets (Ledger, Trezor) and in-browser firmware flashers; Ask keeps the prompt. Chromium has no Allow state for this key.",
+      "key": "DefaultWebUsbGuardSetting",
+      "value_type": "int",
+      "options": [
+        {
+          "label": "Not managed",
+          "value": null
+        },
+        {
+          "label": "Ask",
+          "value": 3
+        },
+        {
+          "label": "Block",
+          "value": 2
+        }
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultserialguardsetting",
+      "category": "permissions",
+      "kind": "policy",
+      "control": "select",
+      "title": "Web Serial Access",
+      "description": "Sets the default for sites opening serial ports. Block removes the prompt and breaks in-browser microcontroller and device programming tools; Ask keeps the prompt. Chromium has no Allow state for this key.",
+      "key": "DefaultSerialGuardSetting",
+      "value_type": "int",
+      "options": [
+        {
+          "label": "Not managed",
+          "value": null
+        },
+        {
+          "label": "Ask",
+          "value": 3
+        },
+        {
+          "label": "Block",
+          "value": 2
+        }
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultwebhidguardsetting",
+      "category": "permissions",
+      "kind": "policy",
+      "control": "select",
+      "title": "WebHID Access",
+      "description": "Sets the default for sites talking to human interface devices. Block removes the prompt, cuts Brave Wallet's own Ledger hardware-wallet connection, and may break security keys and gamepad configurators that use WebHID rather than WebAuthn. Chromium has no Allow state for this key.",
+      "key": "DefaultWebHidGuardSetting",
+      "value_type": "int",
+      "options": [
+        {
+          "label": "Not managed",
+          "value": null
+        },
+        {
+          "label": "Ask",
+          "value": 3
+        },
+        {
+          "label": "Block",
+          "value": 2
+        }
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultlocalfontssetting",
+      "category": "permissions",
+      "kind": "policy",
+      "control": "select",
+      "title": "Local Font Enumeration",
+      "description": "Sets the default for sites asking which fonts are installed on your machine - a strong fingerprinting signal that Shields' font protections don't cover. Blocking rarely breaks anything outside web design tools. Chromium has no Allow state for this key.",
+      "key": "DefaultLocalFontsSetting",
+      "value_type": "int",
+      "options": [
+        {
+          "label": "Not managed",
+          "value": null
+        },
+        {
+          "label": "Ask",
+          "value": 3
+        },
+        {
+          "label": "Block",
+          "value": 2
+        }
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultwindowmanagementsetting",
+      "category": "permissions",
+      "kind": "policy",
+      "control": "select",
+      "title": "Multi-Screen Access",
+      "description": "Sets the default for sites reading your monitor layout and placing windows on a chosen screen. Blocking breaks the full-screen presentation mode in some web apps. Chromium has no Allow state for this key.",
+      "key": "DefaultWindowManagementSetting",
+      "value_type": "int",
+      "options": [
+        {
+          "label": "Not managed",
+          "value": null
+        },
+        {
+          "label": "Ask",
+          "value": 3
+        },
+        {
+          "label": "Block",
+          "value": 2
+        }
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultclipboardsetting",
+      "category": "permissions",
+      "kind": "policy",
+      "control": "select",
+      "title": "Clipboard Read Access",
+      "description": "Sets the default for sites reading your clipboard without you pasting. Block removes the prompt and breaks Paste buttons inside web apps; Ask keeps the prompt. Either one overrides sites you allowed before. Ctrl+V and copy buttons still work. Chromium has no Allow state for this key.",
+      "key": "DefaultClipboardSetting",
+      "value_type": "int",
+      "options": [
+        {
+          "label": "Not managed",
+          "value": null
+        },
+        {
+          "label": "Ask",
+          "value": 3
+        },
+        {
+          "label": "Block",
+          "value": 2
+        }
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "audiocaptureallowed",
+      "category": "permissions",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block Microphone Access",
+      "description": "Stops every site and extension from using the microphone or any other audio input, with no prompt; per-site Allow exceptions stop working too. Breaks web calls and meetings (Meet, Zoom or Teams on the web, Discord, Brave Talk), voice messages and dictation on websites.",
+      "key": "AudioCaptureAllowed",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "videocaptureallowed",
+      "category": "permissions",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block Camera Access",
+      "description": "Stops every site and extension from using the camera or any other video input, with no prompt; per-site Allow exceptions stop working too. Breaks web video calls (Meet, Zoom or Teams on the web, Discord, Brave Talk), webcam ID checks and in-browser QR scanners.",
+      "key": "VideoCaptureAllowed",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "forcegooglesafesearch",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Force Google SafeSearch",
+      "description": "Forces SafeSearch on for all Google searches. Mainly useful for parental controls.",
+      "key": "ForceGoogleSafeSearch",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "forceyoutuberestrict",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Force YouTube Restricted Mode (Strict)",
+      "description": "Forces YouTube's Strict Restricted Mode on youtube.com and its country domains, including videos other sites embed from them; the user cannot turn it off. Many videos become unavailable and comments are hidden. Videos embedded from youtube-nocookie.com are not restricted.",
+      "key": "ForceYouTubeRestrict",
+      "value_type": "int",
+      "value": 2,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "safebrowsingprotectionlevel_1",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Lock Safe Browsing On (Standard)",
+      "description": "Locks Safe Browsing at Standard protection so it cannot be switched to No protection in brave://settings/security. Lookups go through Brave's proxy, as they do by default. Mutually exclusive with Disable Safe Browsing.",
+      "key": "SafeBrowsingProtectionLevel",
+      "value_type": "int",
+      "value": 1,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "safebrowsing"
+    },
+    {
+      "id": "disablesafebrowsingproceedanyway",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block Bypassing Safe Browsing Warnings",
+      "description": "Removes the option to continue past Safe Browsing's malware and phishing warnings, so a flagged site cannot be opened, even one flagged by mistake. Does not cover certificate or download warnings. Does nothing while Safe Browsing is off; Lock Safe Browsing On keeps it on.",
+      "key": "DisableSafeBrowsingProceedAnyway",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "sslerroroverrideallowed",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block Bypassing Certificate Warnings",
+      "description": "Removes the Proceed link, and the typed bypass, from certificate-error pages, so a site whose certificate is invalid, expired or self-signed cannot be opened at all. Breaks router, NAS and printer admin pages and local dev servers that use self-signed certificates.",
+      "key": "SSLErrorOverrideAllowed",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "browserguestmodeenabled",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Guest Mode",
+      "description": "Removes guest browsing sessions: off-the-record windows that keep no history and run without your profile's extensions. Disable Incognito Mode does not remove them. These policies still apply inside guest windows.",
+      "key": "BrowserGuestModeEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "allowdeletingbrowserhistory",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Prevent Deleting History",
+      "description": "Stops anyone deleting browsing and download history in History, Downloads or Clear browsing data; Brave's clear-on-exit keeps them too. Brave's Local history retention setting (brave://settings/privacy) can still expire history after as little as a day, and SlimBrave cannot lock it.",
+      "key": "AllowDeletingBrowserHistory",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "extensioninstallblocklist",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block All Extensions",
+      "description": "Blocks installation of every extension and disables ones already installed. For lockdown/parental setups - a proxy or VPN extension would bypass DNS filtering.",
+      "key": "ExtensionInstallBlocklist",
+      "value_type": "string_list",
+      "value": [
+        "*"
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "warning": "Blocks all extensions including Proton Pass; conflicts with My Setup.",
+      "blocked_in_my_setup": true,
+      "group": "extensions_lock"
+    },
+    {
+      "id": "blockexternalextensions",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block Sideloaded (External) Extensions",
+      "description": "Blocks extensions other programs install through the Windows registry or a drop-in file (how bundleware gets in) and removes any added that way at the next launch, even ones you approved. Extensions you install yourself keep working.",
+      "key": "BlockExternalExtensions",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "extensioninstalltypeblocklist",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block Command-Line Extensions (--load-extension)",
+      "description": "Ignores extensions passed with --load-extension, which malware adds to Brave's shortcuts to slip one in. Google Chrome ignores that switch; Brave honours it unless this is set. --disable-extensions-except can still load one. Breaks shortcuts and test tools that use the switch. Restart needed.",
+      "key": "ExtensionInstallTypeBlocklist",
+      "value_type": "string_list",
+      "value": [
+        "command_line"
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "incognitomodeavailability_1",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Incognito Mode",
+      "description": "Removes private browsing entirely - no incognito windows can be opened. Mutually exclusive with Force Incognito Mode.",
+      "key": "IncognitoModeAvailability",
+      "value_type": "int",
+      "value": 1,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "incognito"
+    },
+    {
+      "id": "incognitomodeavailability_2",
+      "category": "access",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Force Incognito Mode",
+      "description": "Every window opens in incognito: no history, and logins and most extensions stop persisting. Tor windows go too, and so do Leo and Brave Rewards, plus Brave Wallet unless it is allowed in private windows. Mutually exclusive with Disable Incognito Mode.",
+      "key": "IncognitoModeAvailability",
+      "value_type": "int",
+      "value": 2,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "incognito",
+      "warning": "Discards tabs & logins on exit; disables Tor, Leo, Rewards, and Wallet.",
+      "blocked_in_my_setup": true
+    },
+    {
+      "id": "braverewardsdisabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Brave Rewards",
+      "description": "Removes Brave Rewards and keeps Brave's ads service off, so no sponsored New Tab Page images or notification ads. Brave Search's own result ads are not affected, and an anonymous background fetch of the ads encryption key still runs.",
+      "key": "BraveRewardsDisabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "bravewalletdisabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Brave Wallet",
+      "description": "Disables the built-in cryptocurrency wallet and hides its UI.",
+      "key": "BraveWalletDisabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "bravevpndisabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Brave VPN (no effect on Linux builds)",
+      "description": "Removes the Brave VPN feature and its upsell prompts. Linux builds have no VPN, so this key changes nothing there.",
+      "key": "BraveVPNDisabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true,
+      "platform_note": "No-op on Linux (Brave VPN is not compiled on Linux)"
+    },
+    {
+      "id": "braveaichatenabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Brave AI Chat",
+      "description": "Disables Leo, Brave's built-in AI assistant, and removes it from the sidebar and address bar. Brave still downloads Leo's WebMCP tool-scripts component, though nothing uses it while Leo is off.",
+      "key": "BraveAIChatEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "bravelocalaienabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Local AI (On-Device Models, Brave 1.94+)",
+      "description": "Stops Brave from downloading and running on-device AI models: the speech recognition model sites can ask for (offered on Release since 1.100) and the AI index of your browsing history (Nightly and part of Beta). Disabling Leo does not cover this. Takes effect after a restart.",
+      "key": "BraveLocalAIEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "braveshieldsdisabledforurls",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Brave Shields",
+      "description": "Kiosk/testing only. Shields OFF for every site: no ad or tracker blocking; Shields & Content Protection rows, Strip Tracking URL Parameters and Reduce Language Fingerprinting do nothing. De-AMP, Debouncing, GPC and third-party cookie blocking still work. Mutually exclusive with Force Shields On.",
+      "key": "BraveShieldsDisabledForUrls",
+      "value_type": "string_list",
+      "value": [
+        "https://*",
+        "http://*"
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "shields",
+      "blocked_in_my_setup": true
+    },
+    {
+      "id": "braveshieldsenabledforurls",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Force Shields On (All Sites)",
+      "description": "Locks Shields ON for every site: the per-site toggle can no longer drop ad, tracker or fingerprinting protection, but switching it off still unblocks third-party cookies and storage for that site. Mutually exclusive with Disable Brave Shields.",
+      "key": "BraveShieldsEnabledForUrls",
+      "value_type": "string_list",
+      "value": [
+        "https://*",
+        "http://*"
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "shields"
+    },
+    {
+      "id": "bravenewsdisabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Brave News",
+      "description": "Removes the Brave News feed from the new tab page. A profile Brave opted into News on first run can still show a News button in the sidebar, which opens an empty panel.",
+      "key": "BraveNewsDisabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "bravetalkdisabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Brave Talk",
+      "description": "Hides Brave Talk (private video calls) from the new tab page, sidebar and menus. The talk.brave.com website itself still works.",
+      "key": "BraveTalkDisabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "braveplaylistenabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Brave Playlist (off by default on Release)",
+      "description": "Disables the Playlist feature for saving and playing media in the sidebar. Playlist is off by default on Release and Beta (on in Nightly); this keeps it off if Brave or you turn it on.",
+      "key": "BravePlaylistEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "bravewebdiscoveryenabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Web Discovery",
+      "description": "Stops Brave from anonymously contributing pages you visit to the Brave Search index (Web Discovery Project).",
+      "key": "BraveWebDiscoveryEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "bravespeedreaderenabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Speedreader",
+      "description": "Disables Speedreader, the distraction-free article reading mode.",
+      "key": "BraveSpeedreaderEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "tordisabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Tor",
+      "description": "Removes the 'New private window with Tor' option.",
+      "key": "TorDisabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "syncdisabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Sync",
+      "description": "Disables Brave Sync, which shares bookmarks, history, and settings across devices via a sync chain. Applying it also removes this device from its chain, so once the policy is lifted it has to rejoin with a sync code from another device.",
+      "key": "SyncDisabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "emailaliasesenabled",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Email Aliases",
+      "description": "Disables the Email Aliases feature for generating throwaway email addresses, which current Brave releases turn on.",
+      "key": "EmailAliasesEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "defaultbraveadblocksetting",
+      "category": "shields",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Enforce Ad Blocking",
+      "description": "Pins Brave's network ad and tracker blocking on as managed policy, so it can't be lowered in settings or per site. Cosmetic filtering (element hiding, scriptlets) is not locked, and sites with Shields off are not covered.",
+      "key": "DefaultBraveAdblockSetting",
+      "value_type": "int",
+      "value": 2,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultbravefingerprintingv2setting",
+      "category": "shields",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Enforce Fingerprinting Protection",
+      "description": "Pins Shields fingerprinting protection on as managed policy, so it can't be turned off per site. Per-API exceptions (Brave's compatibility list or your own Shields toggles) still apply, and sites with Shields off are not covered.",
+      "key": "DefaultBraveFingerprintingV2Setting",
+      "value_type": "int",
+      "value": 3,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultbravehttpsupgradesetting",
+      "category": "shields",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Force HTTPS Upgrades (Strict; not enforced on Brave's HTTPS-First rollout)",
+      "description": "Always upgrades connections to HTTPS; sites that can't serve it show a warning instead of falling back to HTTP. Brave has moved all desktop channels to Chromium's HTTPS-First mode, where this only presets that setting once; Enforce HTTPS-First Mode locks it there.",
+      "key": "DefaultBraveHttpsUpgradeSetting",
+      "value_type": "int",
+      "value": 2,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "warning": "Recent Chromium versions may preset once or ignore on unmanaged machines."
+    },
+    {
+      "id": "httpsonlymode",
+      "category": "shields",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Enforce HTTPS-First Mode (Strict)",
+      "description": "Locks 'Always use secure connections' on in Strict mode, where Brave now upgrades to HTTPS: sites without HTTPS show a warning before loading over HTTP, local-network ones and sites with Shields down included. The lock Force HTTPS Upgrades no longer gives.",
+      "key": "HttpsOnlyMode",
+      "value_type": "string",
+      "value": "force_enabled",
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "defaultbravereferrerssetting_2",
+      "category": "shields",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Cap Referrers (Strict Origin)",
+      "description": "Caps the Referer header at the origin for cross-origin requests, as Brave already does by default, and locks it: per-site exceptions stop applying, including any Brave's compatibility list adds to fix sites. Mutually exclusive with Allow Permissive Referrers.",
+      "key": "DefaultBraveReferrersSetting",
+      "value_type": "int",
+      "value": 2,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "referrers"
+    },
+    {
+      "id": "defaultbravereferrerssetting_1",
+      "category": "shields",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Allow Permissive Referrers (unsafe-url)",
+      "description": "Sends your full referring URL cross-origin when a site requests it. Compatibility escape hatch only - this weakens privacy and is excluded from every preset. Mutually exclusive with Cap Referrers.",
+      "key": "DefaultBraveReferrersSetting",
+      "value_type": "int",
+      "value": 1,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "referrers"
+    },
+    {
+      "id": "backgroundmodeenabled",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Background Mode",
+      "description": "Stops Brave from staying open in the background after its last window closes, which it does only while an installed extension asks to run in the background. Without one, the policy only locks off 'Continue running background apps when Brave is closed' (brave://settings/system).",
+      "key": "BackgroundModeEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "highefficiencymodeenabled",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Enable Memory Saver",
+      "description": "Forces Memory Saver on: inactive tabs are discarded to free RAM and reload when you return to them.",
+      "key": "HighEfficiencyModeEnabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "hardwareaccelerationmodeenabled_true",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Force Hardware Acceleration",
+      "description": "Brave already has 'Use graphics acceleration when available' on; this locks it on, so it can't be turned off in Settings to work around GPU glitches. The GPU blocklist or repeated GPU crashes can still force software rendering. Takes effect after a browser restart.",
+      "key": "HardwareAccelerationModeEnabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "hwaccel"
+    },
+    {
+      "id": "hardwareaccelerationmodeenabled_false",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Hardware Acceleration",
+      "description": "Forces GPU acceleration off, unlike Brave's default, costing rendering speed and battery. Use it only when the GPU path is the problem: flicker or artifacts from a faulty driver, a VM or RDP session with no usable GPU, or corruption while screen sharing. Takes effect after a browser restart.",
+      "key": "HardwareAccelerationModeEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "hwaccel"
+    },
+    {
+      "id": "enablemediarouter",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Media Router (Cast)",
+      "description": "Disables Google Cast and its background device discovery on the local network. Takes effect after a browser restart. A profile first opened under this policy keeps Cast off after it is lifted, until the Media Router toggle in brave://settings/extensions is back on and Brave restarted.",
+      "key": "EnableMediaRouter",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "alwaysopenpdfexternally",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Always Open PDF Externally",
+      "description": "Downloads PDF files instead of showing them in Brave's built-in viewer; nothing opens them until you do. Sites can tell the viewer is off, and fingerprinting protection does not hide it, which makes you easier to fingerprint.",
+      "key": "AlwaysOpenPdfExternally",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "translateenabled",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Translate",
+      "description": "Disables the built-in page translation feature and its popup prompts.",
+      "key": "TranslateEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "spellcheckenabled",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Spellcheck",
+      "description": "Turns off spell checking in text fields entirely. Mutually exclusive with Disable Enhanced Spell Check, which keeps offline checking and only removes the Google lookup.",
+      "key": "SpellcheckEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "spellcheck"
+    },
+    {
+      "id": "searchsuggestenabled",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Search Suggestions",
+      "description": "Stops sending what you type in the address bar to your search engine for live suggestions.",
+      "key": "SearchSuggestEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "printingenabled",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Printing",
+      "description": "Disables printing from the browser entirely (including Ctrl+P and Save as PDF). Brave features built on print preview break too: Leo reading Google Docs and scanned PDFs, and the Screenshot tool's Full page on PDFs and Google Docs.",
+      "key": "PrintingEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "warning": "Disables Save as PDF and breaks Full-page Screenshot on PDFs/Google Docs."
+    },
+    {
+      "id": "defaultbrowsersettingenabled",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Default Browser Prompt",
+      "description": "Stops Brave from asking to become your default browser: brave://settings loses its Make default button, and the first-run welcome page no longer offers Set as default.",
+      "key": "DefaultBrowserSettingEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "developertoolsavailability",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Developer Tools",
+      "description": "Blocks DevTools (F12), extension debugging and the View page source shortcut and menu, and turns extension Developer mode off (no Load unpacked). Brave's Screenshot Full page then never finishes and greys out Screenshot in that window until it is closed. Not for web developers.",
+      "key": "DeveloperToolsAvailability",
+      "value_type": "int",
+      "value": 2,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "warning": "Breaks Full-page Screenshot (hangs and greys out Screenshot until window closes)."
+    },
+    {
+      "id": "bravewaybackmachineenabled",
+      "category": "performance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Disable Wayback Machine",
+      "description": "Stops Brave from offering an archive.org snapshot when a page is missing or fails (404, 408, 410, 451 and some 5xx errors), including the offer Brave can pop up on its own.",
+      "key": "BraveWaybackMachineEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": true
+    },
+    {
+      "id": "dynamiccodesettings",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Block Dynamic Code in the Browser Process",
+      "description": "Enables Arbitrary Code Guard (ACG) for Brave's main browser process on Windows. Can crash Brave if antivirus, printer drivers, or IME software injects DLLs.",
+      "key": "DynamicCodeSettings",
+      "value_type": "int",
+      "value": 1,
+      "platforms": [
+        "windows"
+      ],
+      "origin_inert": false,
+      "warning": "Windows-only: may crash Brave if AV, printer drivers, or IME software injects DLLs."
+    },
+    {
+      "id": "restore_on_startup",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Continue Where You Left Off (Keep Tabs)",
+      "description": "Sets RestoreOnStartup=1 so Brave reopens your tabs and tab groups on launch. May be ignored on unmanaged Windows/macOS; fallback: Settings > Get started > On startup.",
+      "key": "RestoreOnStartup",
+      "value_type": "int",
+      "value": 1,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "session_protected": true,
+      "warning": "May be ignored on unmanaged Windows or macOS; fallback: Settings > Get started > On startup."
+    },
+    {
+      "id": "bookmark_bar_disabled",
+      "category": "appearance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Hide Bookmarks Bar (Policy)",
+      "description": "Locks the bookmarks bar hidden across all tabs.",
+      "key": "BookmarkBarEnabled",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "show_home_button_disabled",
+      "category": "appearance",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Hide Home Button (Policy)",
+      "description": "Hides the Home button from the toolbar.",
+      "key": "ShowHomeButton",
+      "value_type": "bool",
+      "value": false,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false
+    },
+    {
+      "id": "default_search_enabled",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Managed Default Search Provider (DuckDuckGo)",
+      "description": "Enables managed default search provider policy (used with DuckDuckGo name, keyword, and URL).",
+      "key": "DefaultSearchProviderEnabled",
+      "value_type": "bool",
+      "value": true,
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "warning": "May be ignored on unmanaged Windows or macOS."
+    },
+    {
+      "id": "default_search_name",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Default Search Name: DuckDuckGo",
+      "description": "Sets DefaultSearchProviderName to DuckDuckGo.",
+      "key": "DefaultSearchProviderName",
+      "value_type": "string",
+      "value": "DuckDuckGo",
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "warning": "May be ignored on unmanaged Windows or macOS."
+    },
+    {
+      "id": "default_search_keyword",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Default Search Keyword: ddg",
+      "description": "Sets DefaultSearchProviderKeyword to ddg.",
+      "key": "DefaultSearchProviderKeyword",
+      "value_type": "string",
+      "value": "ddg",
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "warning": "May be ignored on unmanaged Windows or macOS."
+    },
+    {
+      "id": "default_search_url",
+      "category": "privacy",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Default Search URL: DuckDuckGo",
+      "description": "Sets DefaultSearchProviderSearchURL to https://duckduckgo.com/?q={searchTerms}.",
+      "key": "DefaultSearchProviderSearchURL",
+      "value_type": "string",
+      "value": "https://duckduckgo.com/?q={searchTerms}",
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "warning": "May be ignored on unmanaged Windows or macOS."
+    },
+    {
+      "id": "ext_proton_pass",
+      "category": "features",
+      "kind": "policy",
+      "control": "toggle",
+      "title": "Force-Install Proton Pass Extension",
+      "description": "Installs Proton Pass (ghmbeldphafepmbegfdlkpapadhbakde) via ExtensionInstallForcelist. Mutually exclusive with Block All Extensions.",
+      "key": "ExtensionInstallForcelist",
+      "value_type": "string_list",
+      "value": [
+        "ghmbeldphafepmbegfdlkpapadhbakde;https://clients2.google.com/service/update2/crx"
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "darwin"
+      ],
+      "origin_inert": false,
+      "group": "extensions_lock",
+      "warning": "May be ignored on unmanaged Windows or macOS."
+    }
+  ],
+  "preferences": [
+    {
+      "id": "pref_ntp_background",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "NTP: Keep Background Images",
+      "description": "Keeps New Tab Page background images visible.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "new_tab_page",
+        "show_background_image"
+      ],
+      "value": true
+    },
+    {
+      "id": "pref_ntp_sponsored",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "NTP: Hide Sponsored Images",
+      "description": "Hides sponsored background images on the New Tab Page.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "new_tab_page",
+        "show_branded_background_image"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_ntp_search_widget",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "NTP: Hide Search Widget",
+      "description": "Hides the Brave Search widget on the New Tab Page.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "brave_search",
+        "show"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_ntp_hide_widgets",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "NTP: Hide All Widgets",
+      "description": "Hides all widgets on the New Tab Page.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "new_tab_page",
+        "hide_all_widgets"
+      ],
+      "value": true
+    },
+    {
+      "id": "pref_ntp_top_sites",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "NTP: Hide Top Sites",
+      "description": "Hides top sites shortcuts on the New Tab Page.",
+      "file": "Preferences",
+      "path": [
+        "ntp",
+        "shortcust_visible"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_ntp_clock",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "NTP: Hide Clock",
+      "description": "Hides the clock on the New Tab Page.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "new_tab_page",
+        "show_clock"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_ntp_stats",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "NTP: Hide Stats Card",
+      "description": "Hides the Brave Stats card on the New Tab Page.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "new_tab_page",
+        "show_stats"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_ntp_vpn",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "NTP: Hide VPN Card",
+      "description": "Hides the Brave VPN card on the New Tab Page.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "new_tab_page",
+        "show_brave_vpn"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_ntp_rewards",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "NTP: Hide Rewards Card",
+      "description": "Hides the Brave Rewards card on the New Tab Page.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "new_tab_page",
+        "show_rewards"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_ntp_talk",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "NTP: Hide Talk Card",
+      "description": "Hides the Brave Talk card on the New Tab Page.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "new_tab_page",
+        "show_together"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_ntp_news",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "NTP: Hide News Card",
+      "description": "Hides Brave News on the New Tab Page.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "new_tab_page",
+        "show_brave_news"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_toolbar_forward",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Toolbar: Hide Forward Button",
+      "description": "Hides the Forward navigation button from the toolbar.",
+      "file": "Preferences",
+      "path": [
+        "browser",
+        "show_forward_button"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_toolbar_split_view",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Toolbar: Hide Split View Button",
+      "description": "Unpins the Split View button from the toolbar.",
+      "file": "Preferences",
+      "path": [
+        "browser",
+        "pin_split_tab_button"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_toolbar_sidebar",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Toolbar: Hide Sidebar Button",
+      "description": "Hides the Sidebar button from the toolbar.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "show_side_panel_button"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_toolbar_tab_search",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Toolbar: Hide Tab Search",
+      "description": "Unpins the Tab Search button from the tab strip.",
+      "file": "Preferences",
+      "path": [
+        "tab_search",
+        "pinned_to_tabstrip"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_toolbar_wallet",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Toolbar: Hide Wallet Icon",
+      "description": "Hides the Brave Wallet icon from the toolbar.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "wallet",
+        "show_wallet_icon_on_toolbar"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_toolbar_leo",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Toolbar: Hide Leo AI Button",
+      "description": "Hides the Leo AI button from the toolbar.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "ai_chat",
+        "show_toolbar_button"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_toolbar_vpn",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Toolbar: Hide VPN Button",
+      "description": "Hides the Brave VPN button from the toolbar.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "brave_vpn",
+        "show_button"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_toolbar_bookmarks",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Toolbar: Hide Bookmarks Button",
+      "description": "Hides the Bookmarks button from the toolbar.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "show_bookmarks_button"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_bookmarks_bar_never",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Bookmarks Bar: Never Show",
+      "description": "Sets bookmark_bar.visibility_state to Always hide (2).",
+      "file": "Preferences",
+      "path": [
+        "bookmark_bar",
+        "visibility_state"
+      ],
+      "value": 2
+    },
+    {
+      "id": "pref_appearance_autocomplete",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Address Bar: Autocomplete Off",
+      "description": "Disables address bar autocomplete suggestions.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "autocomplete_enabled"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_appearance_rounded_corners",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Appearance: Rounded Corners On",
+      "description": "Enables rounded corners on main content areas.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "web_view_rounded_corners"
+      ],
+      "value": true
+    },
+    {
+      "id": "pref_appearance_vertical_tabs",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Tabs: Vertical Tabs On",
+      "description": "Enables vertical tabs.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "tabs",
+        "vertical_tabs_enabled"
+      ],
+      "value": true
+    },
+    {
+      "id": "pref_appearance_vertical_tabs_right",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Tabs: Vertical Tabs on Right",
+      "description": "Places the vertical tab strip on the right side.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "tabs",
+        "vertical_tabs_on_right"
+      ],
+      "value": true
+    },
+    {
+      "id": "pref_appearance_vertical_tabs_hide_collapsed",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Tabs: Hide Completely When Minimized",
+      "description": "Hides vertical tabs completely when collapsed/minimized.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "tabs",
+        "vertical_tabs_hide_completely_when_collapsed"
+      ],
+      "value": true
+    },
+    {
+      "id": "pref_appearance_vertical_tabs_expand_hover",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Tabs: Expand on Hover",
+      "description": "Expands collapsed vertical tabs on mouseover.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "tabs",
+        "vertical_tabs_floating_enabled"
+      ],
+      "value": true
+    },
+    {
+      "id": "pref_appearance_hide_tab_close",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Tabs: Hide Close Button",
+      "description": "Always hides the close button on tabs.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "tabs",
+        "always_hide_tab_close_button"
+      ],
+      "value": true
+    },
+    {
+      "id": "pref_appearance_middle_click_close",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Tabs: Middle-Click Close On",
+      "description": "Allows closing tabs with middle-click.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "tabs",
+        "middle_click_close_tab_enabled"
+      ],
+      "value": true
+    },
+    {
+      "id": "pref_appearance_hover_card_preview",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Tabs: Hover Card with Preview",
+      "description": "Sets tab hover mode to Card with preview (2).",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "tabs",
+        "hover_mode"
+      ],
+      "value": 2
+    },
+    {
+      "id": "pref_appearance_sidebar_mouseover",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Sidebar: Show on Mouseover",
+      "description": "Shows the sidebar on mouseover (1).",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "sidebar",
+        "sidebar_show_option"
+      ],
+      "value": 1
+    },
+    {
+      "id": "pref_appearance_sidebar_left",
+      "category": "appearance",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Sidebar: Place on Left",
+      "description": "Aligns the sidebar/side panel on the left.",
+      "file": "Preferences",
+      "path": [
+        "side_panel",
+        "is_right_aligned"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_shields_aggressive_cosmetic",
+      "category": "shields",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Shields: Aggressive Ad Blocking (Cosmetic)",
+      "description": "Sets global Shields cosmetic filtering to Aggressive (1).",
+      "file": "Preferences",
+      "path": [
+        "profile",
+        "content_settings",
+        "exceptions",
+        "cosmeticFilteringV2",
+        "*,*",
+        "setting",
+        "cosmeticFilteringV2"
+      ],
+      "value": 1
+    },
+    {
+      "id": "pref_shields_aggressive_ads",
+      "category": "shields",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Shields: Aggressive Ad Blocking (Network)",
+      "description": "Sets global Shields ads exception to Block (2).",
+      "file": "Preferences",
+      "path": [
+        "profile",
+        "content_settings",
+        "exceptions",
+        "shieldsAds",
+        "*,*",
+        "setting"
+      ],
+      "value": 2
+    },
+    {
+      "id": "pref_shields_aggressive_trackers",
+      "category": "shields",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Shields: Aggressive Tracker Blocking",
+      "description": "Sets global Shields trackers exception to Block (2).",
+      "file": "Preferences",
+      "path": [
+        "profile",
+        "content_settings",
+        "exceptions",
+        "trackers",
+        "*,*",
+        "setting"
+      ],
+      "value": 2
+    },
+    {
+      "id": "pref_shields_hide_blocked_count",
+      "category": "shields",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Shields: Hide Blocked Count Badge",
+      "description": "Hides the number of blocked items on the Shields icon.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "shields",
+        "stats_badge_visible"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_shields_no_save_contact_info",
+      "category": "shields",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Shields: Don't Store Broken-Site Contact Info",
+      "description": "Prevents saving contact info in broken-site reports.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "webcompat",
+        "report",
+        "enable_save_contact_info"
+      ],
+      "value": false
+    },
+    {
+      "id": "pref_autofill_private_windows",
+      "category": "privacy",
+      "kind": "preference",
+      "control": "toggle",
+      "title": "Private Windows: Autofill Off",
+      "description": "Disables autofill in private windows.",
+      "file": "Preferences",
+      "path": [
+        "brave",
+        "autofill_private_windows"
+      ],
+      "value": false
+    }
+  ],
+  "manual_steps": [
+    {
+      "id": "manual_easylist_cookie",
+      "category": "shields",
+      "title": "EasyList Cookie Filter List",
+      "description": "Verify EasyList Cookie is enabled in brave://settings/shields/filters (enabled by default in Brave 159)."
+    },
+    {
+      "id": "manual_toolbar_customize",
+      "category": "appearance",
+      "title": "Toolbar: Add Bookmark & New Private Window",
+      "description": "In brave://settings/appearance -> Customize your toolbar, verify Add Bookmark and New Private Window are unpinned if previously pinned."
+    },
+    {
+      "id": "manual_private_search_ddg",
+      "category": "privacy",
+      "title": "Private Window Search: DuckDuckGo",
+      "description": "Verify Private Window search engine is set to DuckDuckGo in brave://settings/search (if DefaultSearchProvider* policy is ignored on unmanaged Windows/macOS)."
+    },
+    {
+      "id": "manual_startup_on_unmanaged",
+      "category": "privacy",
+      "title": "On Startup: Continue Where You Left Off",
+      "description": "If RestoreOnStartup=1 policy is ignored on unmanaged Windows/macOS, set Settings > Get started > On startup > Continue where you left off."
+    },
+    {
+      "id": "manual_brave_policy_check",
+      "category": "privacy",
+      "title": "Verify brave://policy",
+      "description": "Open brave://policy in Brave after restarting and confirm no errors or unknown policies appear."
+    }
+  ]
+}

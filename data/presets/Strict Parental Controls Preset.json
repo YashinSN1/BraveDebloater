@@ -1,0 +1,37 @@
+{
+  "name": "Strict Parental Controls",
+  "description": "SafeSearch, strict YouTube, Safe Browsing locked, extension blocklist, Cloudflare Family DNS.",
+  "Features": {
+    "BraveP3AEnabled": false,
+    "BraveStatsPingEnabled": false,
+    "IncognitoModeAvailability": 1,
+    "BrowserGuestModeEnabled": false,
+    "AllowDeletingBrowserHistory": false,
+    "ExtensionInstallBlocklist": [
+      "*"
+    ],
+    "ForceGoogleSafeSearch": true,
+    "ForceYouTubeRestrict": 2,
+    "SafeBrowsingProtectionLevel": 1,
+    "DisableSafeBrowsingProceedAnyway": true,
+    "SSLErrorOverrideAllowed": false,
+    "BrowserSignin": 0,
+    "BraveDeAmpEnabled": true,
+    "BraveDebouncingEnabled": true,
+    "BraveTrackingQueryParametersFilteringEnabled": true,
+    "BraveReduceLanguageEnabled": true,
+    "SyncDisabled": true,
+    "BraveRewardsDisabled": true,
+    "BraveWalletDisabled": true,
+    "BraveVPNDisabled": true,
+    "BraveAIChatEnabled": false,
+    "BraveNewsDisabled": true,
+    "BraveTalkDisabled": true,
+    "BraveWebDiscoveryEnabled": false,
+    "TorDisabled": true,
+    "DeveloperToolsAvailability": 2,
+    "RemoteDebuggingAllowed": false
+  },
+  "DnsMode": "custom",
+  "DnsTemplates": "https://family.cloudflare-dns.com/dns-query"
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>brave-setup</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Categories">
+      <div class="brand">brave-setup</div>
+      <nav id="nav-list"></nav>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="search-wrap">
+          <input id="search-input" type="search" placeholder="Search settings, keys, descriptions... (Ctrl/Cmd+K)" aria-label="Search settings" />
+        </div>
+        <button id="drawer-toggle" class="btn btn-subtle" type="button">
+          Pending changes <span id="pending-badge" class="badge">0</span>
+        </button>
+      </header>
+
+      <main id="content" class="content" tabindex="-1"></main>
+
+      <footer class="bottombar">
+        <div class="bottom-left">
+          <button id="btn-export" class="btn" type="button">Export</button>
+          <button id="btn-import" class="btn" type="button">Import</button>
+          <button id="btn-resync" class="btn" type="button">Re-sync</button>
+          <button id="btn-reset" class="btn btn-danger" type="button">Reset</button>
+        </div>
+        <div class="bottom-right">
+          <span id="status-text" class="status-text" role="status"></span>
+          <button id="btn-apply" class="btn btn-primary" type="button">Apply</button>
+        </div>
+      </footer>
+    </div>
+
+    <aside id="drawer" class="drawer" aria-label="Pending changes" hidden>
+      <div class="drawer-head">
+        <h2>Pending changes</h2>
+        <button id="drawer-close" class="icon-btn" type="button" aria-label="Close drawer">×</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

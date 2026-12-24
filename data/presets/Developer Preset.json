@@ -1,0 +1,22 @@
+{
+  "name": "Developer",
+  "description": "Debloats Brave while keeping DevTools, extensions, and local debugging intact.",
+  "Features": {
+    "MetricsReportingEnabled": false,
+    "UrlKeyedAnonymizedDataCollectionEnabled": false,
+    "AccessibilityImageLabelsEnabled": false,
+    "BraveP3AEnabled": false,
+    "BraveStatsPingEnabled": false,
+    "BraveRewardsDisabled": true,
+    "BraveWalletDisabled": true,
+    "BraveVPNDisabled": true,
+    "BraveAIChatEnabled": false,
+    "BraveNewsDisabled": true,
+    "BraveTalkDisabled": true,
+    "BackgroundModeEnabled": false,
+    "DefaultBrowserSettingEnabled": false,
+    "BraveLocalAIEnabled": false,
+    "SpellCheckServiceEnabled": false
+  },
+  "DnsMode": "automatic"
+}

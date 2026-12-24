@@ -1,0 +1,28 @@
+{
+  "name": "Performance Focused",
+  "description": "Memory Saver, telemetry removal, and disabling heavy built-in features.",
+  "Features": {
+    "MetricsReportingEnabled": false,
+    "BraveP3AEnabled": false,
+    "BraveStatsPingEnabled": false,
+    "BraveDeAmpEnabled": true,
+    "BraveDebouncingEnabled": true,
+    "BraveTrackingQueryParametersFilteringEnabled": true,
+    "BraveRewardsDisabled": true,
+    "BraveWalletDisabled": true,
+    "BraveVPNDisabled": true,
+    "BraveAIChatEnabled": false,
+    "BraveNewsDisabled": true,
+    "BraveTalkDisabled": true,
+    "BravePlaylistEnabled": false,
+    "BraveWebDiscoveryEnabled": false,
+    "BraveSpeedreaderEnabled": false,
+    "BackgroundModeEnabled": false,
+    "HighEfficiencyModeEnabled": true,
+    "EnableMediaRouter": false,
+    "DefaultBrowserSettingEnabled": false,
+    "BraveWaybackMachineEnabled": false,
+    "BraveLocalAIEnabled": false
+  },
+  "DnsMode": "automatic"
+}
