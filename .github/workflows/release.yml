@@ -35,21 +35,21 @@ jobs:
           path: artifacts/*
 
   build-linux-gui:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - name: Install webkit2gtk
+      - name: Install webkit2gtk & AppImage tools deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
-      - name: Build Linux x64 GUI
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev patchelf librsvg2-dev desktop-file-utils
+      - name: Build Linux x64 GUI AppImage
         run: |
           mkdir -p artifacts
-          CGO_ENABLED=1 go build -tags "gui,desktop,production,webkit2_41" -trimpath -ldflags="-s -w" -o artifacts/brave-setup-gui-linux-amd64 .
+          bash scripts/build-linux-appimage.sh artifacts/brave-setup-gui-linux-amd64.AppImage
       - uses: actions/upload-artifact@v4
         with:
           name: linux-gui

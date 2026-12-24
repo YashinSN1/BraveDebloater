@@ -24,13 +24,13 @@ Download from **[GitHub Releases](https://github.com/YashinSN1/BraveDebloater/re
 - **Windows (x64) Desktop GUI**: `brave-setup-gui-windows-amd64.exe` (or [direct link](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-gui-windows-amd64.exe))
 - **Windows (arm64) Desktop GUI**: `brave-setup-gui-windows-arm64.exe` (or [direct link](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-gui-windows-arm64.exe))
 - **macOS (Apple Silicon / Intel) Desktop GUI**: `brave-setup-gui-darwin-arm64` / `brave-setup-gui-darwin-amd64` (in Releases)
-- **Linux (x64) Desktop GUI**: `brave-setup-gui-linux-amd64` (in Releases; requires `webkit2gtk`)
+- **Linux (x64) Desktop GUI**: `brave-setup-gui-linux-amd64.AppImage` (in Releases; universal AppImage with GTK/WebKit2GTK bundled — `chmod +x` and run directly)
 - **CLI + TUI (Windows, macOS, Linux — x64 & arm64)**: `brave-setup-<os>-<arch>` (in Releases & [`dist/`](dist/))
 
 - **CLI & TUI (`brave-setup-*`)**: Standalone static binaries. Nothing extra to install.
 - **Desktop GUI (`brave-setup-gui-*`)**:
   - **Windows 10/11**: Needs Microsoft Edge **WebView2** (already installed on Windows 11 and most Windows 10 systems).
-  - **Linux**: Needs `webkit2gtk` (`libwebkit2gtk-4.1-0` / `webkit2gtk-4.1`) when built with `-tags gui`.
+  - **Linux**: Universal **AppImage** (`brave-setup-gui-linux-amd64.AppImage`) bundles GTK3 & WebKit2GTK so it runs directly on CachyOS, Arch, Ubuntu, Fedora, etc. without installing extra libraries.
   - **macOS**: Uses built-in WebKit.
   - The GUI runs unprivileged and only asks for admin/sudo when you click **Apply** or **Reset**.
 

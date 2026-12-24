@@ -27,8 +27,26 @@ func ElevateWithArgs(args []string) error {
 	if err != nil {
 		return err
 	}
-	full := append([]string{exe, "--elevated"}, args...)
-	if _, err := exec.LookPath("pkexec"); err == nil && os.Getenv("DISPLAY") != "" {
+	// Inside an AppImage, os.Executable() points into the user's FUSE mount
+	// (/tmp/.mount_...), which root cannot access via pkexec/sudo. Invoke the
+	// outer AppImage file instead when APPIMAGE is set.
+	if appImage := os.Getenv("APPIMAGE"); appImage != "" {
+		exe = appImage
+	}
+
+	// Place --elevated after any leading subcommand (e.g. "apply", "undo")
+	// because Go's flag.FlagSet stops parsing at the first non-flag arg.
+	var full []string
+	if len(args) > 0 && args[0] != "" && args[0][0] != '-' {
+		full = append(full, exe, args[0], "--elevated")
+		full = append(full, args[1:]...)
+	} else {
+		full = append(full, exe, "--elevated")
+		full = append(full, args...)
+	}
+
+	hasGUIEnv := os.Getenv("DISPLAY") != "" || os.Getenv("WAYLAND_DISPLAY") != ""
+	if _, err := exec.LookPath("pkexec"); err == nil && hasGUIEnv {
 		cmd := exec.Command("pkexec", full...)
 		return cmd.Run()
 	}
