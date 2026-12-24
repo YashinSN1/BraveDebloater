@@ -20,15 +20,12 @@ Two important safety choices compared to aggressive privacy presets:
 
 ## Downloads & Runtime Requirements
 
-Download from **[GitHub Releases](https://github.com/YashinSN1/BraveDebloater/releases/latest)**, or grab a binary directly:
-- **Windows (x64) Desktop GUI**: [brave-setup-gui-windows-amd64.exe](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-gui-windows-amd64.exe)
-- **Windows (x64) CLI + TUI**: [brave-setup-windows-amd64.exe](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-windows-amd64.exe)
-- **Windows (arm64) CLI + TUI**: [brave-setup-windows-arm64.exe](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-windows-arm64.exe)
-- **macOS (Apple Silicon / arm64) CLI + TUI**: [brave-setup-darwin-arm64](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-darwin-arm64)
-- **macOS (Intel / x64) CLI + TUI**: [brave-setup-darwin-amd64](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-darwin-amd64)
-- **Linux (x64) CLI + TUI**: [brave-setup-linux-amd64](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-linux-amd64)
-- **Linux (arm64) CLI + TUI**: [brave-setup-linux-arm64](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-linux-arm64)
-- **Checksums**: [SHA256SUMS.txt](dist/SHA256SUMS.txt)
+Download from **[GitHub Releases](https://github.com/YashinSN1/BraveDebloater/releases/latest)** (Desktop GUI for Windows, macOS, and Linux + CLI/TUI binaries):
+- **Windows (x64) Desktop GUI**: `brave-setup-gui-windows-amd64.exe` (or [direct link](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-gui-windows-amd64.exe))
+- **Windows (arm64) Desktop GUI**: `brave-setup-gui-windows-arm64.exe` (or [direct link](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-gui-windows-arm64.exe))
+- **macOS (Apple Silicon / Intel) Desktop GUI**: `brave-setup-gui-darwin-arm64` / `brave-setup-gui-darwin-amd64` (in Releases)
+- **Linux (x64) Desktop GUI**: `brave-setup-gui-linux-amd64` (in Releases; requires `webkit2gtk`)
+- **CLI + TUI (Windows, macOS, Linux — x64 & arm64)**: `brave-setup-<os>-<arch>` (in Releases & [`dist/`](dist/))
 
 - **CLI & TUI (`brave-setup-*`)**: Standalone static binaries. Nothing extra to install.
 - **Desktop GUI (`brave-setup-gui-*`)**:

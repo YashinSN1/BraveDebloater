@@ -28,14 +28,16 @@ foreach ($t in $Targets) {
     if ($LASTEXITCODE -ne 0) { throw "Build failed for $out" }
 }
 
-# Build Windows x64 Wails GUI binary
-$env:CGO_ENABLED = "0"
-$env:GOOS = "windows"
-$env:GOARCH = "amd64"
-$guiOut = "dist/brave-setup-gui-windows-amd64.exe"
-Write-Host "Building $guiOut (Wails GUI)..."
-& $GoExe build -tags gui -trimpath -ldflags="-H windowsgui -s -w" -o $guiOut .
-if ($LASTEXITCODE -ne 0) { throw "GUI build failed for $guiOut" }
+# Build Windows x64 and arm64 Wails GUI binaries (Wails v2 requires desktop,production tags)
+foreach ($arch in @("amd64", "arm64")) {
+    $env:CGO_ENABLED = "0"
+    $env:GOOS = "windows"
+    $env:GOARCH = $arch
+    $guiOut = "dist/brave-setup-gui-windows-$arch.exe"
+    Write-Host "Building $guiOut (Wails GUI)..."
+    & $GoExe build -tags "gui,desktop,production" -trimpath -ldflags="-H windowsgui -s -w" -o $guiOut .
+    if ($LASTEXITCODE -ne 0) { throw "GUI build failed for $guiOut" }
+}
 
 Remove-Item Env:CGO_ENABLED, Env:GOOS, Env:GOARCH -ErrorAction SilentlyContinue
 

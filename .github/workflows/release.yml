@@ -9,23 +9,83 @@ permissions:
   contents: write
 
 jobs:
-  release:
+  build-cli-and-windows-gui:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - name: Build CLI+TUI (all 6) & Windows GUI (amd64/arm64)
+        run: |
+          mkdir -p artifacts
+          for target in windows/amd64 windows/arm64 darwin/amd64 darwin/arm64 linux/amd64 linux/arm64; do
+            GOOS=${target%/*} GOARCH=${target#*/}
+            EXT=""
+            [ "$GOOS" = "windows" ] && EXT=".exe"
+            CGO_ENABLED=0 GOOS=$GOOS GOARCH=$GOARCH go build -trimpath -ldflags="-s -w" -o "artifacts/brave-setup-${GOOS}-${GOARCH}${EXT}" .
+          done
+          for arch in amd64 arm64; do
+            CGO_ENABLED=0 GOOS=windows GOARCH=$arch go build -tags "gui,desktop,production" -trimpath -ldflags="-H windowsgui -s -w" -o "artifacts/brave-setup-gui-windows-${arch}.exe" .
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cli-and-win-gui
+          path: artifacts/*
 
+  build-linux-gui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - name: Install webkit2gtk
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+      - name: Build Linux x64 GUI
+        run: |
+          mkdir -p artifacts
+          CGO_ENABLED=1 go build -tags "gui,desktop,production,webkit2_41" -trimpath -ldflags="-s -w" -o artifacts/brave-setup-gui-linux-amd64 .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-gui
+          path: artifacts/*
+
+  build-macos-gui:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - name: Build macOS x64 & arm64 GUI
+        run: |
+          mkdir -p artifacts
+          CGO_ENABLED=1 GOOS=darwin GOARCH=amd64 go build -tags "gui,desktop,production" -trimpath -ldflags="-s -w" -o artifacts/brave-setup-gui-darwin-amd64 .
+          CGO_ENABLED=1 GOOS=darwin GOARCH=arm64 go build -tags "gui,desktop,production" -trimpath -ldflags="-s -w" -o artifacts/brave-setup-gui-darwin-arm64 .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-gui
+          path: artifacts/*
+
+  publish-release:
+    needs: [build-cli-and-windows-gui, build-linux-gui, build-macos-gui]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-artifacts
+          merge-multiple: true
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd all-artifacts
+          sha256sum brave-setup-* > SHA256SUMS.txt
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            dist/brave-setup-gui-windows-amd64.exe \
-            dist/brave-setup-windows-amd64.exe \
-            dist/brave-setup-windows-arm64.exe \
-            dist/brave-setup-darwin-amd64 \
-            dist/brave-setup-darwin-arm64 \
-            dist/brave-setup-linux-amd64 \
-            dist/brave-setup-linux-arm64 \
-            dist/SHA256SUMS.txt \
-            --title "brave-setup ${GITHUB_REF_NAME}" \
-            --notes "Pre-built static CLI/TUI binaries, Windows Wails GUI binary, and SHA-256 checksums."
+          gh release create "${GITHUB_REF_NAME}" all-artifacts/* \
+            --title "Brave Debloater ${GITHUB_REF_NAME}" \
+            --notes "Desktop GUI binaries for Windows, macOS, and Linux, plus standalone CLI/TUI binaries and SHA-256 checksums."
