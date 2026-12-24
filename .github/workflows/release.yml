@@ -73,6 +73,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${GITHUB_REF_NAME}" all-artifacts/* \
+            --repo "${GITHUB_REPOSITORY}" \
             --title "Brave Debloater ${GITHUB_REF_NAME}" \
             --notes "Desktop GUI binaries for Windows and Linux, plus standalone CLI/TUI binaries for Windows, macOS, and Linux, and SHA-256 checksums. (macOS GUI attaches automatically when the macOS runner completes.)"
 
@@ -94,4 +95,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "${GITHUB_REF_NAME}" artifacts/* --clobber
+          gh release upload "${GITHUB_REF_NAME}" artifacts/* --repo "${GITHUB_REPOSITORY}" --clobber
