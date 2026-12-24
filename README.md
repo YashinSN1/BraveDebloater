@@ -20,7 +20,15 @@ Two important safety choices compared to aggressive privacy presets:
 
 ## Downloads & Runtime Requirements
 
-Pre-built binaries and checksums are in [`dist/`](dist/SHA256SUMS.txt).
+Download from **[GitHub Releases](https://github.com/YashinSN1/BraveDebloater/releases/latest)**, or grab a binary directly:
+- **Windows (x64) Desktop GUI**: [brave-setup-gui-windows-amd64.exe](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-gui-windows-amd64.exe)
+- **Windows (x64) CLI + TUI**: [brave-setup-windows-amd64.exe](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-windows-amd64.exe)
+- **Windows (arm64) CLI + TUI**: [brave-setup-windows-arm64.exe](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-windows-arm64.exe)
+- **macOS (Apple Silicon / arm64) CLI + TUI**: [brave-setup-darwin-arm64](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-darwin-arm64)
+- **macOS (Intel / x64) CLI + TUI**: [brave-setup-darwin-amd64](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-darwin-amd64)
+- **Linux (x64) CLI + TUI**: [brave-setup-linux-amd64](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-linux-amd64)
+- **Linux (arm64) CLI + TUI**: [brave-setup-linux-arm64](https://github.com/YashinSN1/BraveDebloater/raw/main/dist/brave-setup-linux-arm64)
+- **Checksums**: [SHA256SUMS.txt](dist/SHA256SUMS.txt)
 
 - **CLI & TUI (`brave-setup-*`)**: Standalone static binaries. Nothing extra to install.
 - **Desktop GUI (`brave-setup-gui-*`)**:

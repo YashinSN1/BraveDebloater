@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/brave-setup-gui-windows-amd64.exe \
+            dist/brave-setup-windows-amd64.exe \
+            dist/brave-setup-windows-arm64.exe \
+            dist/brave-setup-darwin-amd64 \
+            dist/brave-setup-darwin-arm64 \
+            dist/brave-setup-linux-amd64 \
+            dist/brave-setup-linux-arm64 \
+            dist/SHA256SUMS.txt \
+            --title "brave-setup ${GITHUB_REF_NAME}" \
+            --notes "Pre-built static CLI/TUI binaries, Windows Wails GUI binary, and SHA-256 checksums."
