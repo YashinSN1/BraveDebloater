@@ -55,26 +55,10 @@ jobs:
           name: linux-gui
           path: artifacts/*
 
-  build-macos-gui:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.26"
-      - name: Build macOS arm64 & amd64 GUI
-        run: |
-          mkdir -p artifacts
-          CGO_ENABLED=1 CGO_LDFLAGS="-framework UniformTypeIdentifiers" GOOS=darwin GOARCH=arm64 go build -tags "gui,desktop,production" -trimpath -ldflags="-s -w" -o artifacts/brave-setup-gui-darwin-arm64 .
-          CC="clang -arch x86_64" CXX="clang++ -arch x86_64" CGO_ENABLED=1 CGO_LDFLAGS="-framework UniformTypeIdentifiers" GOOS=darwin GOARCH=amd64 go build -tags "gui,desktop,production" -trimpath -ldflags="-s -w" -o artifacts/brave-setup-gui-darwin-amd64 .
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macos-gui
-          path: artifacts/*
-
   publish-release:
-    needs: [build-cli-and-windows-gui, build-linux-gui, build-macos-gui]
+    needs: [build-cli-and-windows-gui, build-linux-gui]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -90,4 +74,24 @@ jobs:
         run: |
           gh release create "${GITHUB_REF_NAME}" all-artifacts/* \
             --title "Brave Debloater ${GITHUB_REF_NAME}" \
-            --notes "Desktop GUI binaries for Windows, macOS, and Linux, plus standalone CLI/TUI binaries and SHA-256 checksums."
+            --notes "Desktop GUI binaries for Windows and Linux, plus standalone CLI/TUI binaries for Windows, macOS, and Linux, and SHA-256 checksums. (macOS GUI attaches automatically when the macOS runner completes.)"
+
+  attach-macos-gui:
+    needs: [publish-release]
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build macOS arm64 & amd64 GUI
+        run: |
+          mkdir -p artifacts
+          CGO_ENABLED=1 CGO_LDFLAGS="-framework UniformTypeIdentifiers" GOOS=darwin GOARCH=arm64 go build -tags "gui,desktop,production" -trimpath -ldflags="-s -w" -o artifacts/brave-setup-gui-darwin-arm64 .
+          CC="clang -arch x86_64" CXX="clang++ -arch x86_64" CGO_ENABLED=1 CGO_LDFLAGS="-framework UniformTypeIdentifiers" GOOS=darwin GOARCH=amd64 go build -tags "gui,desktop,production" -trimpath -ldflags="-s -w" -o artifacts/brave-setup-gui-darwin-amd64 .
+      - name: Upload macOS GUI to Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${GITHUB_REF_NAME}" artifacts/* --clobber
