@@ -1,86 +1,91 @@
 # brave-setup
 
-Debloat, harden, and configure Brave Browser on **Windows 10/11**, **macOS**, and **Linux** (Arch, deb/rpm, Flatpak, Snap, Brave Origin) from a single Go core with **CLI**, **Bubble Tea TUI**, and **Wails v2 GUI**.
+> **Note:** I vibe-coded this for myself because I don't know Go or have the deep technical background to write something like this from scratch. It works for my setup, comes with backups and undo, and you can preview everything with `--dry-run` before touching anything.
 
-Licensed under **GPL-3.0** (see [LICENSE](LICENSE)). Credits to [SlimBrave-Neo](https://github.com/ChaoticSi1ence/SlimBrave-Neo) and [SlimBrave](https://github.com/ltx0101/SlimBrave) for the policy audit and preset inventory.
+A single-binary tool to debloat and configure Brave Browser on **Windows 10/11**, **macOS**, and **Linux** (deb, rpm, Arch, Flatpak, Snap, and Brave Origin). It has a **CLI**, a **terminal UI**, and a **desktop GUI**, all sharing the same core.
 
----
-
-## Features & Session-Safety Guarantees
-
-- **Full SlimBrave-Neo Policy Parity**: All 91 curated Chromium & Brave policy rows across 7 categories + DNS Over HTTPS + 6 presets (*Maximum Privacy*, *Balanced Privacy*, *Performance Focused*, *Developer*, *Strict Parental Controls*, *Brave Origin*).
-- **7th Preset — "My Setup" + Appearance Category**:
-  - **Keep Tabs & Logins**: Sets `RestoreOnStartup=1` (*Continue where you left off*). Does not clear browsing data/cookies on exit.
-  - **Forget on Close Removed (`DefaultBraveRemember1PStorageSetting`)**: Excluded from all presets and toggles, rejected on import, and actively removed if already present on the machine (prevents Brave 1.101/1.102 session-restore tab group crashes, `brave-browser#62557`).
-  - **Speedreader Off**: `BraveSpeedreaderEnabled=false`.
-  - **Shields**: Aggressive ad blocking, Standard fingerprinting protection, Strict HTTPS, hide blocked count, don't store broken-site contact info.
-  - **Appearance, Toolbar & NTP**: Vertical tabs on the right (hidden when minimized, expand on hover, close button hidden, middle-click close, hover card with preview), rounded corners, left sidebar on mouseover, address bar autocomplete off, clean NTP (background images kept; sponsored images, search/Leo widgets, top sites, clock, cards hidden), clean toolbar.
-  - **Search & Extensions**: DuckDuckGo default search + Proton Pass (`ghmbeldphafepmbegfdlkpapadhbakde`), blocking conflicting extensions/incognito/variations rules.
-  - **Optional NextDNS**: `--nextdns <ID>` or GUI input (never ships a placeholder ID).
-- **Safe Backups & Undo**: Backs up every modified file and registry value before changing it; `undo` restores the exact backup.
-- **No Network Calls & Auto-Updates Preserved**: Zero network requests from `brave-setup`; Brave updates and Safe Browsing remain enabled.
+Licensed under **GPL-3.0** ([LICENSE](LICENSE)). Huge thanks and credit to [SlimBrave-Neo](https://github.com/ChaoticSi1ence/SlimBrave-Neo) and [SlimBrave](https://github.com/ltx0101/SlimBrave) for the policy research, audit work, and presets.
 
 ---
 
-## Runtime Requirements
+## Why I built it
 
-- **CLI & TUI (`brave-setup-*`)**: Static binaries (`CGO_ENABLED=0`) — **no runtime dependencies** on Windows, macOS, or Linux.
-- **Wails GUI (`brave-setup-gui-*`)**:
-  - **Windows 10/11**: Requires Microsoft Edge **WebView2** Runtime (pre-installed on Windows 11 and modern Windows 10).
-  - **Linux**: Requires `webkit2gtk` (e.g., `libwebkit2gtk-4.1-0` / `webkit2gtk-4.1`) when building/running with `-tags gui`.
-  - **macOS**: Uses built-in system **WebKit** (no extra runtime).
-  - The GUI runs unprivileged; only **Apply** / **Reset** prompts for elevation (`runas` UAC / `pkexec` / `osascript`).
+I wanted one tool that applies all the SlimBrave-Neo enterprise policies **plus** my own daily-driver preferences (vertical tabs on the right, clean New Tab Page, clean toolbar, DuckDuckGo, Proton Pass, Speedreader off) without breaking my open tabs or logins.
+
+Two important safety choices compared to aggressive privacy presets:
+- **No "Forget on close" (`DefaultBraveRemember1PStorageSetting`)**: Removed completely from every toggle and preset (including Maximum Privacy). On Brave 1.101/1.102 it can crash session restore with tab groups (`brave-browser#62557`) and drop open tabs. If it's already on your machine, `brave-setup` cleans it up.
+- **Keep tabs and logins**: Sets *Continue where you left off* (`RestoreOnStartup=1`) and avoids clearing cookies/data on exit.
 
 ---
 
-## Usage
+## Downloads & Runtime Requirements
+
+Pre-built binaries and checksums are in [`dist/`](dist/SHA256SUMS.txt).
+
+- **CLI & TUI (`brave-setup-*`)**: Standalone static binaries. Nothing extra to install.
+- **Desktop GUI (`brave-setup-gui-*`)**:
+  - **Windows 10/11**: Needs Microsoft Edge **WebView2** (already installed on Windows 11 and most Windows 10 systems).
+  - **Linux**: Needs `webkit2gtk` (`libwebkit2gtk-4.1-0` / `webkit2gtk-4.1`) when built with `-tags gui`.
+  - **macOS**: Uses built-in WebKit.
+  - The GUI runs unprivileged and only asks for admin/sudo when you click **Apply** or **Reset**.
+
+---
+
+## Quick Start
 
 Close Brave completely before running `apply`, `reset`, or `undo`.
 
 ```sh
-# Launch Bubble Tea TUI (or Wails GUI for the -gui binary)
+# Open the interactive TUI (or desktop GUI if using the -gui binary)
 brave-setup
 
-# Preview My Setup without modifying the system
+# Preview what "My Setup" would change without touching anything
 brave-setup apply --dry-run
 
-# Apply My Setup (with optional NextDNS ID)
-brave-setup apply --nextdns <YOUR_ID>
+# Apply "My Setup" (add --nextdns <ID> if you want NextDNS DoH)
+brave-setup apply
+brave-setup apply --nextdns yourid123
 
-# Import a SlimBrave-Neo / brave-setup JSON (UTF-8 or UTF-16)
-brave-setup apply --import ./preset.json
-
-# Export current managed policies
-brave-setup export --export ./my-policies.json
-
-# Remove all policies managed by brave-setup
-brave-setup apply --reset
-
-# Verify applied policies and preferences
+# Check what is currently applied
 brave-setup verify
 
-# Restore pre-tool backups
+# Undo everything and restore your exact pre-tool backups
 brave-setup undo
 ```
 
-### Additional Flags
-- `--preset <name>`: `"My Setup"` (default), `"Maximum Privacy"`, `"Balanced Privacy"`, `"Performance Focused"`, `"Developer"`, `"Strict Parental Controls"`, `"Brave Origin"`
-- `--config <path>`: Override embedded `data/catalog.json`
-- `--policy-file <path>`: Custom managed policy file path (Linux)
-- `--doh-templates <url>`: Custom DoH template URL
-- `--channels <list>`: Comma-separated channels (`stable,beta,nightly,dev,origin`)
-- `--persist <on|off>`: macOS persistence (`on` stages `.mobileconfig` for System Settings → Device Management approval; `off` writes `/Library/Managed Preferences/*.plist`)
+### Other useful commands
+
+```sh
+# Apply a different preset
+brave-setup apply --preset "Balanced Privacy"
+
+# Import or export SlimBrave-Neo / brave-setup JSON (supports UTF-8 and UTF-16)
+brave-setup apply --import ./my-settings.json
+brave-setup export --export ./backup-settings.json
+
+# Remove all policies managed by brave-setup
+brave-setup apply --reset
+```
+
+### Common flags
+- `--preset <name>` — `"My Setup"` (default), `"Maximum Privacy"`, `"Balanced Privacy"`, `"Performance Focused"`, `"Developer"`, `"Strict Parental Controls"`, `"Brave Origin"`
+- `--nextdns <ID>` — Enables NextDNS over HTTPS (`https://dns.nextdns.io/<ID>`)
+- `--doh-templates <url>` — Custom DoH template URL
+- `--channels <list>` — Target specific channels (`stable,beta,nightly,dev,origin`)
+- `--persist <on|off>` — macOS only (`on` generates a `.mobileconfig` for System Settings → Device Management; `off` writes `/Library/Managed Preferences/*.plist`)
+- `--policy-file <path>` — Linux only, custom managed policy file path
+- `--config <path>` — Use a custom `catalog.json` instead of the embedded one
 
 ---
 
-## What Is Locked & Known Caveats
+## Good to know
 
-- **"Managed by your organization"** appears in Brave Settings and the main menu whenever enterprise policies are active.
-- **Unmanaged Windows/macOS**: `DefaultSearchProvider*`, `ExtensionInstallForcelist`, and `RestoreOnStartup` may be ignored on non-domain/non-MDM machines; `verify` flags these and lists manual fallback steps (*Settings > Get started > On startup*, *Settings > Search engine*).
-- Always restart Brave and check `brave://policy` after applying.
+- **"Managed by your organization"** will show up in Brave Settings and the menu. That's normal whenever enterprise policies are set.
+- **Unmanaged Windows/macOS limits**: On personal (non-domain / non-MDM) Windows and macOS machines, Chromium/Brave may ignore `DefaultSearchProvider*`, `ExtensionInstallForcelist`, and `RestoreOnStartup`. Run `brave-setup verify` and check `brave://policy` after restarting Brave; for anything ignored, `verify` lists the manual setting to flip.
+- **Updates & Safe Browsing**: Left on intentionally. The tool makes zero network requests.
 
 ---
 
-## Updating Data Files
+## Tweaking settings
 
-All policies, preferences, descriptions, exclusions, and presets live in `data/catalog.json` and `data/presets/*.json`. Update those JSON files and rebuild (or pass `--config ./catalog.json`).
+All policies, descriptions, presets, and Layer 2 preferences live in [`data/catalog.json`](data/catalog.json) and [`data/presets/`](data/presets/). Edit those JSON files and rebuild with `.\build.ps1`, or pass `--config ./catalog.json`.
