@@ -2286,19 +2286,19 @@
       "value": true
     },
     {
-      "id": "pref_appearance_hide_tab_close",
+      "id": "pref_appearance_show_tab_close",
       "category": "appearance",
       "kind": "preference",
       "control": "toggle",
-      "title": "Tabs: Hide Close Button",
-      "description": "Always hides the close button on tabs.",
+      "title": "Tabs: Keep Close Button (X) Visible",
+      "description": "Keeps the X close button visible on tabs (sets always_hide_tab_close_button to false).",
       "file": "Preferences",
       "path": [
         "brave",
         "tabs",
         "always_hide_tab_close_button"
       ],
-      "value": true
+      "value": false
     },
     {
       "id": "pref_appearance_middle_click_close",
